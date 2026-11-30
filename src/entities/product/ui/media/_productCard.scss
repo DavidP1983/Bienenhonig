@@ -1,10 +1,10 @@
-@use '../mixins/mixins' as productCard;
+@use '@/shared/styles/mixins/index' as product-card;
 
 @mixin product-card-query {
   @media (width <= 992px) {
     .cardItem {
       &.horizontal {
-        @include productCard.card(column, 100%, 0, none, 330px);
+        @include product-card.card(column, 100%, 0, none, 330px);
 
         .description {
           gap: 20px;
@@ -26,6 +26,7 @@
     .cardItem {
       &.horizontal {
         display: grid;
+        gap: 10px;
       }
     }
   }
@@ -33,7 +34,7 @@
   @media (width <= 576px) {
     .cardItem {
       &.horizontal {
-        @include productCard.card(column, 100%, 0, none, 330px);
+        @include product-card.card(column, 100%, 0, none, 330px);
 
         .description {
           gap: 20px;

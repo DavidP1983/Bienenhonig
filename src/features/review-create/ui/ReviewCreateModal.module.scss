@@ -1,12 +1,7 @@
-:global(.btn).modalBtn {
-  display: block;
-  margin: 20px auto 0;
-}
+@use '@/shared/styles/mixins/index' as modal;
 
 .modalTitle {
-  text-align: center;
-  font-size: 20px;
-  font-family: var(--font-museoBold);
+  @include modal.drawer-title;
 }
 
 .modalWrapper :global(.ant-modal) {

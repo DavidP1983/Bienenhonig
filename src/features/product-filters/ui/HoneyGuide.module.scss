@@ -59,9 +59,9 @@
       gap: 10px;
     }
 
-    :global(.ant-list-item) {
+    :global(.ant-list-split .ant-list-item) {
       padding: 0;
-      border: none;
+      border-block-end: none;
     }
 
     :global(.ant-checkbox-wrapper),
@@ -76,11 +76,15 @@
       background: #fffdf9;
       color: #554735;
       font-size: 14px;
-      transition: all 0.2s ease;
+      transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
 
-      &:hover {
-        border-color: #d9ad58;
-        background: #fff9ed;
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          border-color: #d9ad58;
+          background: #fff9ed;
+        }
       }
     }
 
@@ -111,12 +115,17 @@
     color: #fff;
     font-size: 15px;
     font-weight: 600;
-    transition: all 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
 
-    &:hover:not(:disabled) {
-      background: #ad741b;
-      box-shadow: 0 6px 16px rgb(197 139 40 / 25%);
-      transform: translateY(-1px);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled) {
+        background: #ad741b;
+        box-shadow: 0 6px 16px rgb(197 139 40 / 25%);
+        transform: translateY(-1px);
+      }
     }
 
     &:disabled {

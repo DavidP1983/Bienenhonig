@@ -1,3 +1,5 @@
+@use '@/shared/styles/mixins/index' as loader;
+
 .detailsContainer {
   display: grid;
   grid-template-columns: repeat(
@@ -25,6 +27,7 @@
   }
 }
 
+/* Review */
 .reviewsContainer {
   padding: 20px 0;
   scroll-margin-top: 30px;
@@ -36,6 +39,17 @@
 
 .failure {
   position: relative;
+}
+
+:global(.btn).modalBtn {
+  display: block;
+  margin: 20px auto 0;
+}
+
+.modalLoader {
+  @include loader.loader-center;
+
+  margin-top: 20px;
 }
 
 @media (width <= 768px) {

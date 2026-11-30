@@ -23,14 +23,18 @@
   max-height: 100%;
   object-fit: cover;
   border-radius: 20px;
-  border: 2px dotted #000;
+  border: 1px solid rgb(92 59 30 / 12%);
 }
 
 @mixin link-hover {
+  transition:
+    color 0.2s ease,
+    text-shadow 0.2s ease;
+
   &:hover,
   &:active {
-    color: white;
-    text-shadow: 5px 5px 10px black;
+    color: #704515;
+    text-shadow: 0 2px 4px rgb(73 48 30 / 35%);
     font-family: var(--font-museoBold);
   }
 }

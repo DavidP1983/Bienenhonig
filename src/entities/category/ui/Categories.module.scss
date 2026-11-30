@@ -20,17 +20,19 @@
     }
   }
 
-  &__item,
-  &__desc {
-    color: var(--text-black);
-    font-size: 16px;
-    font-family: var(--font-museoMono);
+  &__item {
+    :global(.ant-checkbox + span) {
+      color: var(--color-black);
+      font-size: 14px;
+      font-family: var(--font-museoSans);
+    }
   }
 }
 
 .notfound {
+  text-align: center;
   margin-top: 50px;
   font-size: 20px;
   font-family: var(--font-museoMono);
-  color: var(--text-black);
+  color: var(--color-brown);
 }

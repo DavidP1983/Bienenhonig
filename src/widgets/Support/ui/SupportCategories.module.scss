@@ -3,7 +3,7 @@
   background: #fff8e6;
 
   &__title {
-    color: var(--text-black);
+    color: var(--color-black);
     font-family: var(--font-museoMono);
     font-size: 20px;
   }
@@ -14,22 +14,16 @@
     gap: 16px;
     margin: 0;
     padding: 24px 0;
-    color: var(--text-black);
+    color: var(--color-black);
     font-family: var(--font-museoSans);
 
     li {
       padding: 12px;
       border-radius: 20px;
-      border: 1px solid orange;
+      border: 1px solid var(--color-primary);
       transition:
         box-shadow 0.2s ease,
         transform 0.2s ease;
-
-      &:has(button:focus-visible) {
-        outline: var(--focus-outline-width) var(--focus-outline-style)
-          var(--focus-outline-color);
-        outline-offset: var(--focus-outline-offset);
-      }
 
       button {
         display: flex;
@@ -49,15 +43,13 @@
         p {
           color: #514000;
         }
-
-        &:focus-visible {
-          outline: none;
-        }
       }
 
-      &:hover {
-        box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
-        transform: translateY(-2px);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+          transform: translateY(-2px);
+        }
       }
 
       &.active {

@@ -1,7 +1,7 @@
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/index' as layout;
 
 .support {
-  @include section;
+  @include layout.layout;
 
   & .divider {
     width: 50%;

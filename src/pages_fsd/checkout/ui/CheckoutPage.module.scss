@@ -1,7 +1,7 @@
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/index' as *;
 
 .checkout {
-  @include section;
+  @include layout;
 
   &__title,
   &__details {
@@ -10,7 +10,7 @@
 
   &__details {
     margin-top: 20px;
-    color: var(--text-color);
+    color: var(--color-black);
     font-family: var(--font-museoMono);
     font-size: 20px;
   }
@@ -22,7 +22,7 @@
     gap: 20px;
 
     & .subTitle {
-      color: var(--text-black);
+      color: var(--color-black);
       font-family: var(--font-museoMono);
     }
 
@@ -39,7 +39,7 @@
     }
   }
 
-  .noData,
+  .emptyData,
   .loading {
     text-align: center;
     font-size: 20px;

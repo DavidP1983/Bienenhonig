@@ -1,4 +1,6 @@
-.maintitle {
+.hero {
+  --hero-text-color: #fff0c2;
+
   margin-top: 137px;
   display: flex;
   flex-direction: column;
@@ -11,7 +13,7 @@
     font-family: var(--font-museoBold);
     font-size: 42px;
     text-shadow: 0 2px 4px rgb(70 40 10 / 25%);
-    color: #fff0c2;
+    color: var(--hero-text-color);
     line-height: 1.2;
     letter-spacing: -0.5px;
   }
@@ -23,15 +25,11 @@
 
     & .words {
       overflow: hidden;
-      background-color: inherit;
-      padding: 0;
-      margin: 0;
       display: grid;
       grid-template-columns: 1fr;
       grid-template-rows: 1fr;
-      gap: 0;
-      place-items: start start;
-      color: #fff0c2;
+      place-items: start;
+      color: inherit;
       font-size: 40px;
       text-shadow: none;
     }
@@ -43,7 +41,7 @@
 }
 
 @media (width <= 475px) and (width >= 321px) {
-  .maintitle {
+  .hero {
     & .title,
     .subtitle {
       font-size: 30px;

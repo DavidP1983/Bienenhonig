@@ -29,7 +29,7 @@ export const CheckoutPage = () => {
     }
 
     if (cartOrder.length === 0) {
-      return <div className={styles.noData}>{t('submitted')}</div>;
+      return <div className={styles.emptyData}>{t('submitted')}</div>;
     }
     return (
       <>

@@ -142,7 +142,8 @@
   },
   "LocationHero": {
     "titlePrefix": "Our",
-    "titleSuffix": "Honey from the Heart of Nature",
+    "titleSuffix": "honey",
+    "subtitle": "from the Heart of Nature",
     "country": "Germany"
   },
   "LocationReason": {

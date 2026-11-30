@@ -15,7 +15,7 @@
   }
 
   .background {
-    background-color: #3d2608;
+    background-color: var(--header-background);
     position: absolute;
     top: 0;
     left: 0;
@@ -147,7 +147,7 @@
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background: #f5e8ce;
+    background: var(--header-text);
     pointer-events: auto;
 
     svg {
@@ -156,7 +156,7 @@
       height: 23px;
 
       path {
-        stroke: #3d2608;
+        stroke: var(--header-background);
       }
     }
   }

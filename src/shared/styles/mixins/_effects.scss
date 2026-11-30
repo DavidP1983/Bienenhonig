@@ -1,0 +1,8 @@
+@mixin hover-glow {
+  filter: drop-shadow(0 0 8px rgb(255 255 255 / 90%))
+    drop-shadow(0 0 20px rgb(255 255 255 / 70%));
+}
+
+@mixin social-hover($color) {
+  color: $color;
+}

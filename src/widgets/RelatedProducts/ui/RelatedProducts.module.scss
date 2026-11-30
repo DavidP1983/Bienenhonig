@@ -1,7 +1,7 @@
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/index' as products;
 
 .related {
-  @include product-details-wrapper;
+  @include products.product-details-wrapper;
 
   &__title {
     font-size: 30px;
@@ -26,13 +26,10 @@
     text-decoration: none;
     transition: background-color 0.2s ease;
 
-    &:hover {
-      background-color: #bdbab4b3;
-    }
-
-    &:focus-visible {
-      outline: 2px solid #c88b24;
-      outline-offset: 3px;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: #bdbab4b3;
+      }
     }
   }
 
@@ -53,6 +50,7 @@
   }
 
   &__name {
+    color: var(--color-heading-product);
     margin: 0;
     font-size: 0.95rem;
     font-weight: 500;
@@ -62,7 +60,7 @@
 
   &__price {
     margin: 6px 0 0;
-    color: #8b6628;
+    color: var(--color-price-product);
     font-family: var(--font-museoMono);
     font-size: 0.95rem;
   }
@@ -73,8 +71,10 @@
     transition: transform 0.2s ease;
   }
 
-  &__link:hover &__arrow {
-    transform: translateX(3px);
+  @media (hover: hover) and (pointer: fine) {
+    &__link:hover &__arrow {
+      transform: translateX(3px);
+    }
   }
 }
 

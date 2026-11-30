@@ -1,4 +1,5 @@
 @use './media/error' as errorMedia;
+@use '@/shared/styles/mixins/index' as button;
 
 .errorContent {
   display: flex;
@@ -9,14 +10,14 @@
   .title {
     font-family: var(--font-museoMono);
     font-size: 25px;
-    color: #991b1b;
+    color: var(--color-error);
   }
 
   .message {
     font-size: 20px;
     font-family: var(--font-museoMono);
     text-align: center;
-    color: #991b1b;
+    color: var(--color-error);
   }
 
   &.compact {
@@ -38,11 +39,10 @@
   }
 
   .btn {
-    display: block;
+    @include button.primary-button;
+
     margin: 10px auto;
-    height: 40px;
-    padding: 0 20px;
-    font-size: 16px;
+    width: 50%;
   }
 }
 

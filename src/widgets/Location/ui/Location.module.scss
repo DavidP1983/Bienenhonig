@@ -1,35 +1,52 @@
 @use './media/location' as locationMedia;
 
-.sectionlocation {
-  & .location {
+.location {
+  & .hero {
+    background-image: url('/honeyComb.svg');
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
     padding: 30px 0;
     text-align: center;
     margin-top: 150px;
 
     & .title {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
       gap: 10px;
-
-      div {
-        width: 60px;
-        height: 3px;
-        margin-top: 11px;
-        background-color: red;
-      }
+      margin-bottom: 32px;
+      text-align: center;
 
       h1 {
+        margin: 0;
         font-family: var(--font-museoSans);
-        color: var(--text-color);
+        font-size: clamp(30px, 3.5vw, 42px);
+        line-height: 1.3;
+        color: #1f2937;
       }
 
       span {
-        font-size: 38px;
-        background-color: var(--text-orange);
-        background-clip: text;
-        color: transparent;
-        text-shadow: rgb(0 0 0 / 50%) 0 3px 3px;
+        font-size: inherit;
+        font-family: var(--font-museoBold);
+        font-weight: 800;
+        color: var(--header-text);
+      }
+
+      .subtitle {
+        font-family: var(--font-museoSans);
+        font-size: clamp(16px, 2vw, 19px);
+        font-weight: 400;
+        line-height: 1.5;
+        color: #513304;
+      }
+
+      .divider {
+        width: 54px;
+        height: 3px;
+        margin-top: 4px;
+        border-radius: 3px;
+        background: var(--color-error);
       }
     }
 
@@ -38,19 +55,19 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      color: var(--text-orange);
+      color: var(--color-brown);
       gap: 10px;
       font-family: var(--font-museoBold);
       font-size: 20px;
 
       .icon {
-        color: var(--text-color);
+        color: var(--color-text);
       }
 
       div {
         span {
           font-size: 25px;
-          color: #fff;
+          color: var(--color-text);
           text-decoration: underline;
         }
       }
@@ -66,7 +83,7 @@
     & .desc {
       margin: 20px auto 0;
       width: 596px;
-      color: var(--text-orange);
+      color: var(--color-brown);
     }
   }
 
@@ -80,7 +97,7 @@
     text-align: center;
 
     & .title {
-      color: var(--text-color);
+      color: var(--color-title);
       font-family: var(--font-museoBold);
       font-size: 40px;
     }
@@ -118,14 +135,14 @@
       background: #5b4119;
       font-size: 20px;
       border-radius: 20px;
-      color: #fff;
+      color: var(--color-text);
       font-family: var(--font-museoSans);
       transition-duration: 0.4s;
 
       &:hover {
         transition-duration: 0.1s;
         background-color: #e49f0a;
-        border: 1px solid #fff;
+        border: 1px solid var(--color-text);
       }
 
       &::after {
@@ -166,7 +183,7 @@
       font-family: var(--font-museoBold);
       font-size: 80px;
       text-align: center;
-      color: #fff;
+      color: var(--color-text);
     }
 
     & .gellerycontainer {
@@ -188,7 +205,7 @@
           width: 100%;
           height: 100%;
           object-fit: cover;
-          border-radius: 20px;
+          border-radius: inherit;
         }
       }
 
@@ -204,7 +221,7 @@
     min-height: 300px;
 
     & .title {
-      color: var(--text-color);
+      color: var(--color-title);
       font-family: var(--font-museoBold);
       font-size: 40px;
       text-align: center;

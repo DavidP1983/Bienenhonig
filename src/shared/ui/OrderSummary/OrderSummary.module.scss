@@ -1,21 +1,23 @@
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/purchase-total' as purchase;
 
 .total {
+  --border-color: 1px solid #e5e7eb;
+
   display: flex;
   flex-direction: column;
   gap: 14px;
   margin-top: 20px;
   padding: 20px 0;
-  border-top: 1px solid #e5e7eb;
+  border-top: var(--border-color);
 
   & > div {
-    @include purchase-total;
+    @include purchase.purchase-total;
   }
 
   & > div:last-child {
     margin-top: 4px;
     padding-top: 16px;
-    border-top: 1px solid #e5e7eb;
+    border-top: var(--border-color);
 
     .label {
       font-size: 17px;
@@ -25,19 +27,23 @@
     strong {
       font-size: 23px;
       font-weight: 700;
-      color: #111827;
     }
   }
 }
 
 .spinner,
-.totalError {
+.error {
   margin-top: 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 10px;
+
+  .icon {
+    width: 30px;
+    height: 30px;
+  }
 
   p {
     color: #49638f;

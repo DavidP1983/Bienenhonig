@@ -1,14 +1,6 @@
 @mixin location-query {
   @media (width <= 992px) {
-    .sectionlocation {
-      .location {
-        .title {
-          h1 {
-            font-size: 28px;
-          }
-        }
-      }
-
+    .location {
       .gellery {
         .title {
           font-size: 70px;
@@ -18,17 +10,7 @@
   }
 
   @media (width <= 768px) {
-    .sectionlocation {
-      .location {
-        margin-top: 100px;
-
-        .title {
-          h1 {
-            font-size: 20px;
-          }
-        }
-      }
-
+    .location {
       .reason {
         padding: 20px 0;
 
@@ -48,18 +30,8 @@
   }
 
   @media (width <= 695px) and (width >= 567px) {
-    .sectionlocation {
-      .location {
-        .title {
-          h1 {
-            font-size: 18px;
-          }
-
-          span {
-            font-size: 30px;
-          }
-        }
-
+    .location {
+      .hero {
         .desc {
           width: 500px;
         }
@@ -78,15 +50,7 @@
   }
 
   @media (width <= 613px) and (width >= 567px) {
-    .sectionlocation {
-      .location {
-        .title {
-          h1 {
-            font-size: 16px;
-          }
-        }
-      }
-
+    .location {
       .gellery {
         .title {
           font-size: 50px;
@@ -96,22 +60,8 @@
   }
 
   @media (width <= 576px) {
-    .sectionlocation {
-      .location {
-        .title {
-          h1 {
-            font-size: 16px;
-          }
-
-          div {
-            margin-top: 4px;
-          }
-
-          span {
-            font-size: 20px;
-          }
-        }
-
+    .location {
+      .hero {
         .desc {
           width: 430px;
         }
@@ -134,7 +84,7 @@
   }
 
   @media (width <= 550px) and (width >= 321px) {
-    .sectionlocation {
+    .location {
       .gellery {
         .gellerycontainer {
           display: flex;
@@ -150,43 +100,16 @@
     }
   }
 
-  @media (width <= 500px) and (width >= 321px) {
-    .sectionlocation {
-      .location {
-        .title {
-          flex-direction: column;
-
-          h1 {
-            font-size: 20px;
-          }
-
-          #line1 {
-            align-self: flex-start;
-          }
-
-          #line2 {
-            align-self: flex-end;
-          }
-
-          span {
-            font-size: 28px;
-          }
-        }
-      }
-    }
-  }
-
   @media (width <= 475px) and (width >= 321px) {
-    .sectionlocation {
-      .location {
+    .location {
+      .hero {
         .title {
-          h1 {
-            font-size: 17px;
-          }
+          margin-bottom: 16px;
         }
 
         .addr {
-          font-size: 16px;
+          flex-direction: column;
+          font-size: 25px;
 
           .clover {
             width: 80px;
@@ -208,21 +131,10 @@
   }
 
   @media (width <= 391px) and (width >= 321px) {
-    .sectionlocation {
-      .location {
-        .title {
-          h1 {
-            font-size: 15px;
-          }
-        }
-
-        .addr {
-          flex-direction: column;
-        }
-
+    .location {
+      .hero {
         .desc {
           width: 300px;
-          text-align: start;
         }
       }
 
@@ -242,7 +154,7 @@
 
       .accordion {
         .title {
-          font-size: 30px;
+          font-size: 35px;
         }
       }
     }

@@ -1,9 +1,7 @@
-@use './media/header' as headerMedia;
-
 .header {
   width: 100dvw;
   padding: 18px;
-  background: #3d2608;
+  background: var(--header-background);
   border-bottom: 1px solid rgb(220 177 103 / 30%);
   position: fixed;
   top: 0;
@@ -82,7 +80,7 @@
     display: block;
     font-family: var(--font-museoMono);
     padding: 10px 16px;
-    color: #f5e8ce;
+    color: var(--header-text);
     font-size: 15px;
     text-decoration: none;
     position: relative;
@@ -96,14 +94,14 @@
       left: 16px;
       right: 16px;
       height: 1px;
-      background: #ffd166;
+      background: var(--header-accent);
       transform: scaleX(0);
       transform-origin: center;
       transition: transform 0.35s ease;
     }
 
     &:hover {
-      color: #ffd166;
+      color: var(--header-accent);
 
       &::after {
         transform: scaleX(1);
@@ -112,7 +110,7 @@
   }
 
   .active {
-    color: #ffd166;
+    color: var(--header-accent);
 
     &::after {
       transform: scaleX(1);
@@ -120,4 +118,40 @@
   }
 }
 
-@include headerMedia.header-query;
+@media (width <= 992px) {
+  .header {
+    .logo {
+      a {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+@media (width <= 768px) {
+  .header {
+    height: 100px;
+    padding: 0;
+
+    .container {
+      width: calc(100% - 40px);
+      height: 100%;
+      margin: 0;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .desktopNav,
+    .logo {
+      display: none;
+    }
+
+    .mobileNav {
+      display: flex;
+    }
+
+    .actions {
+      position: absolute;
+    }
+  }
+}

@@ -1,15 +1,25 @@
 @use './media/footer' as footerMedia;
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/index' as effects;
 
 .footer {
+  --color-footer-text: #e4c99b;
+  --color-footer-heading: #f5d89a;
+  --color-footer-accent: #d6b978;
+  --color-footer-background: linear-gradient(
+    135deg,
+    #70400c 0%,
+    #593408 55%,
+    #3d2608 100%
+  );
+
   position: sticky;
   inset: 0;
   width: 100%;
   min-height: calc(100% + 30px);
   padding: 30px 0;
-  background: linear-gradient(135deg, #70400c 0%, #593408 55%, #3d2608 100%);
-  color: #e4c99b;
-  z-index: 1;
+  background: var(--color-footer-background);
+  color: var(--color-footer-text);
+  z-index: var(--z-index-general);
 
   & .footerContent {
     display: flex;
@@ -32,7 +42,7 @@
       gap: 10px;
 
       & img {
-        border-radius: 20px;
+        border-radius: var(--radius-lg);
         object-fit: cover;
         width: 85px;
         height: 85px;
@@ -40,7 +50,7 @@
     }
 
     .brandName {
-      color: #f5d89a;
+      color: var(--color-footer-heading);
       font-family: var(--font-museoBold);
       font-size: 25px;
       letter-spacing: 1.5px;
@@ -53,7 +63,7 @@
     }
 
     .brandTagline {
-      color: #e4c99b;
+      color: var(--color-footer-text);
       font-family: var(--font-museoMono);
       font-size: 11px;
       letter-spacing: 2px;
@@ -64,14 +74,14 @@
   & .footerLinks,
   & .location,
   & .footerAddr {
-    color: #e4c99b;
+    color: var(--color-footer-text);
     display: flex;
     flex-direction: column;
     gap: 20px;
 
     h2 {
       font-family: var(--font-museoBold);
-      color: #fff;
+      color: var(--color-title);
     }
 
     ul,
@@ -80,12 +90,12 @@
       flex-direction: column;
       gap: 20px;
       font-family: var(--font-museoMono);
-      color: #e4c99b;
+      color: var(--color-footer-text);
 
       li a {
         display: block;
         font-family: var(--font-museoBold);
-        color: #e4c99b;
+        color: var(--color-footer-text);
         transition:
           color 0.2s ease,
           text-shadow 0.2s ease;
@@ -98,7 +108,7 @@
       li a:hover,
       li a:active {
         color: #fff;
-        text-shadow: 1px 1px 0 #d6b978;
+        text-shadow: 1px 1px 0 var(--color-footer-accent);
       }
     }
   }
@@ -116,7 +126,7 @@
       display: flex;
       gap: 13px;
       font-family: var(--font-museoBold);
-      color: #e4c99b;
+      color: var(--color-footer-text);
 
       i {
         align-self: center;
@@ -157,14 +167,14 @@
       flex: 1;
 
       h2 {
-        color: #f5d89a;
+        color: var(--color-footer-heading);
         font-family: var(--font-museoBold);
         font-size: 21px;
         margin-bottom: 8px;
       }
 
       p {
-        color: #e4c99b;
+        color: var(--color-footer-text);
         font-size: 14px;
       }
     }
@@ -181,7 +191,7 @@
         flex: 1;
         min-width: 0;
         padding: 13px 16px;
-        border: 1px solid #d6b978;
+        border: 1px solid var(--color-footer-accent);
         border-radius: 4px;
         background: #fff8e8;
         color: #593408;
@@ -248,7 +258,7 @@
         height: 42px;
         border: 1px solid rgb(228 201 155 / 35%);
         border-radius: 50%;
-        color: #e4c99b;
+        color: var(--color-footer-text);
         transition:
           color 0.2s ease,
           background-color 0.2s ease,
@@ -262,19 +272,19 @@
         }
 
         &:hover {
-          @include hover-glow;
+          @include effects.hover-glow;
         }
 
         &:hover .facebook {
-          @include social-hover(#1877f2);
+          @include effects.social-hover(var(--color-facebook));
         }
 
         &:hover .telegram {
-          @include social-hover(#229ed9);
+          @include effects.social-hover(var(--color-telegram));
         }
 
         &:hover .whatsapp {
-          @include social-hover(#25d366);
+          @include effects.social-hover(var(--color-whatsapp));
         }
       }
     }
@@ -287,11 +297,11 @@
       flex-direction: row;
       align-items: center;
       gap: 8px;
-      color: #e4c99b;
+      color: var(--color-footer-text);
 
       .switcherTitle {
         font-family: var(--font-museoBold);
-        color: #e4c99b;
+        color: var(--color-footer-text);
       }
 
       & .iconLanguage {

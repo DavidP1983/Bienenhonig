@@ -99,7 +99,7 @@ export const OrderConfirm = ({ open, onClose }: OrderConfirmProps) => {
   const renderOrder = (items: ICartOrder[]) => {
     if (!items.length) {
       return (
-        <div className={styles.noData}>
+        <div className={styles.emptyData}>
           {t('emptyOrders')}
           <Image
             src={sadBee}

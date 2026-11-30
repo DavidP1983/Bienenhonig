@@ -1,4 +1,4 @@
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/index' as product;
 
 .purchaseItems {
   display: flex;
@@ -8,5 +8,5 @@
 }
 
 .total {
-  @include purchase-total;
+  @include product.purchase-total;
 }

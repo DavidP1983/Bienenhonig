@@ -1,0 +1,6 @@
+@mixin layout {
+  min-height: calc(100vh - 120px);
+  padding: 150px 0 40px;
+  position: relative;
+  z-index: 2;
+}

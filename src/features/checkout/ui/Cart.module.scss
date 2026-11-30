@@ -1,15 +1,15 @@
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/index' as actions;
 
 .btn {
-  @include header-actions;
+  @include actions.header-actions;
 }
 
 .shopping {
-  @include header-action-icon;
+  @include actions.header-action-icon;
 }
 
 .count {
-  @include header-action-count;
+  @include actions.header-action-count;
 
   left: 25px;
 }

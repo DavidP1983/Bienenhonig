@@ -12,14 +12,13 @@
 
   &__title {
     align-self: flex-start;
-    font-size: 20px;
-    color: var(--text-black);
+    font-size: 30px;
+    color: var(--color-heading-product);
   }
 
   &__select {
     font-family: var(--font-museoMono);
-    color: var(--text-black);
-    opacity: 0.5;
+    color: var(--color-muted);
   }
 
   &__btn {
@@ -37,9 +36,9 @@
       padding: 5px 44px;
       border-radius: 10px;
       border: 1px solid transparent;
-      background: var(--background-color);
-      font-family: var(--font-museoSans);
-      color: var(--text-black);
+      background: var(--color-background);
+      font-family: var(--font-museoMono);
+      color: var(--color-size-product);
       font-size: 15px;
       cursor: pointer;
 
@@ -54,11 +53,11 @@
         font-size: 13px;
 
         &.inStock {
-          color: #166534;
+          color: var(--status-in-stock-product);
         }
 
         &.outStock {
-          color: #771a1a;
+          color: var(--status-out-of-stock-product);
         }
       }
     }
@@ -88,12 +87,13 @@
         .originalPrice,
         .quantityDiscount {
           font-size: 17px;
-          color: #0a930a;
+          color: var(--color-discount-product);
           font-family: var(--font-museoSans);
+          font-variant-numeric: tabular-nums;
         }
 
         .originalPrice {
-          color: var(--text-color);
+          color: var(--color-price-product);
         }
 
         .quantityDiscount {
@@ -111,16 +111,16 @@
 
           del {
             font-size: 17px;
-            color: #704214;
+            color: var(--color-price-product);
             font-family: var(--font-museoSans);
           }
 
           span {
             display: block;
-            background-color: #03ac03c2;
+            background-color: var(--color-discount-product);
             padding: 2px 7px;
             border-radius: 12px;
-            color: var(--text-color);
+            color: var(--color-text);
             font-family: var(--font-museoSans);
             font-size: 13px;
           }
@@ -137,7 +137,7 @@
 
     & .label {
       font-family: var(--font-museoMono);
-      color: var(--text-black);
+      color: var(--color-black);
     }
 
     & .control {
@@ -154,8 +154,8 @@
       padding: 0;
       border: 1px solid #e2e8f0;
       border-radius: 50%;
-      background-color: #fff;
-      color: var(--text-black);
+      background-color: var(--color-background);
+      color: var(--color-black);
       font-family: var(--font-museoMono);
       font-size: 20px;
       line-height: 1;
@@ -166,10 +166,12 @@
         color 0.2s ease,
         transform 0.15s ease;
 
-      &:hover:not(:disabled) {
-        background-color: #f1f5f9;
-        border-color: #cbd5e1;
-        color: #0f172a;
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:not(:disabled) {
+          background-color: #f1f5f9;
+          border-color: #cbd5e1;
+          color: #0f172a;
+        }
       }
 
       &:active:not(:disabled) {
@@ -182,11 +184,6 @@
         color: #cbd5e1;
         cursor: not-allowed;
       }
-
-      &:focus-visible {
-        outline: 2px solid #94a3b8;
-        outline-offset: 3px;
-      }
     }
 
     & .counter {
@@ -196,7 +193,7 @@
       outline: none;
       background: transparent;
       font-size: 18px;
-      color: var(--text-black);
+      color: var(--color-black);
       font-family: var(--font-museoMono);
       text-align: center;
       font-variant-numeric: tabular-nums;
@@ -205,58 +202,24 @@
 
   & .divider {
     width: 100%;
-    color: black;
-    border: 1px solid var(--text-black);
+    color: var(--color-black);
+    border: 1px solid var(--color-black);
     opacity: 0.2;
   }
 
   & .notice {
-    color: var(--text-black);
+    color: var(--color-heading-product);
     font-family: var(--font-museoMono);
     font-size: 17px;
   }
 
   & .addToCart {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 20px;
-    border-radius: 8px;
-    background-color: #fff;
-    color: #1f2937;
-    font-size: 15px;
-    font-family: var(--font-museoMono);
-    line-height: 1.4;
-    border: none;
-    cursor: pointer;
-    transition:
-      background-color 0.2s ease,
-      transform 0.15s ease;
+    @include primary-button;
 
     svg {
       width: 19px;
       height: 19px;
       flex-shrink: 0;
-    }
-
-    &:focus {
-      outline: none;
-    }
-
-    &:focus-visible {
-      outline: 2px solid #94a3b8;
-      outline-offset: 3px;
-    }
-
-    &:active {
-      transform: scale(0.99);
-    }
-
-    &:disabled {
-      background-color: #f8fafc;
-      opacity: 0.5;
-      cursor: not-allowed;
     }
   }
 }

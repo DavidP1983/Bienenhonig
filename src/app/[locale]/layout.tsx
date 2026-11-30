@@ -8,8 +8,9 @@ import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
+
+import '@/shared/styles/globals.css';
 import 'normalize.css';
-import '../globals.css';
 
 const museoSans = localFont({
   src: '../fonts/MuseoSansCyrl-300.woff',

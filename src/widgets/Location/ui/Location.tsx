@@ -19,7 +19,7 @@ export const Location = ({
   const accordionItems = getAccordionItems(t);
 
   return (
-    <div className={styles.sectionlocation}>
+    <div className={styles.location}>
       <div className="container">
         <LocationHero
           city={city}

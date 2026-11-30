@@ -1,15 +1,17 @@
+@use '@/shared/styles/mixins/index' as button;
+
 .backInStock {
   & .input {
     padding: 10px 11px;
   }
 
   & .btn {
-    height: 45px;
+    @include button.primary-button;
   }
 
   & .formItem {
     :global(.ant-form-item-explain-error) {
-      color: #800608;
+      color: var(--color-error);
     }
   }
 }

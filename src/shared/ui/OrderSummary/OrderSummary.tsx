@@ -40,8 +40,11 @@ export const OrderSummary = ({
 
   if (isError || deliveryPrice === undefined) {
     return (
-      <div className={styles.totalError}>
-        <IoAlertCircleOutline aria-hidden="true" />
+      <div className={styles.error}>
+        <IoAlertCircleOutline
+          aria-hidden="true"
+          className={styles.icon}
+        />
         <p>{t('calculationError')}</p>
         <Button
           type="default"

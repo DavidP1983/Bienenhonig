@@ -1,0 +1,20 @@
+@mixin purchase-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+
+  .label {
+    color: var(--color-purchase);
+    font-size: 15px;
+    font-family: var(--font-museoMono);
+  }
+
+  strong {
+    color: var(--color-purchase);
+    font-size: 19px;
+    font-family: var(--font-museoMono);
+    font-variant-numeric: tabular-nums;
+  }
+}

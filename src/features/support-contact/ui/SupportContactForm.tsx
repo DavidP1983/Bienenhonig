@@ -53,14 +53,14 @@ export const SupportContactForm = () => {
     <>
       {contextHolder}
       <ResultModal
-        title={
-          <div style={{ textAlign: 'center', fontSize: 25, color: '#2b992b' }}>
-            {t('successTitle')}
-          </div>
-        }
+        title={<p>{t('successTitle')}</p>}
+        classNames={{
+          header: `${styles.modalTitle}`,
+        }}
+        centered
         open={modalOpen}
-        onClose={onClose}
-        closable>
+        onCancel={onClose}
+        closable={{ 'aria-label': 'Custom Close Button' }}>
         <Result
           status="success"
           title={

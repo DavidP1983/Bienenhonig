@@ -1,3 +1,5 @@
+@use '@/shared/styles/mixins/index' as *;
+
 .supportForm {
   padding: 32px;
   background-color: #fffdf7;
@@ -7,7 +9,7 @@
   &__title,
   &__desc {
     margin-top: 20px;
-    color: var(--text-black);
+    color: var(--color-black);
     font-family: var(--font-museoMono);
     font-size: 20px;
   }
@@ -23,14 +25,21 @@
       margin-top: 20px;
     }
 
-    & .input,
-    & .btn {
+    & .input {
       height: 45px;
     }
 
     & .btn {
-      background: #0958d9;
+      @include primary-button;
     }
+  }
+}
+
+.modalTitle {
+  @include drawer-title;
+
+  p {
+    color: var(--color-success);
   }
 }
 

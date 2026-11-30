@@ -28,7 +28,11 @@ const HoneyGuide = dynamic(
       (mod) => mod.HoneyGuide
     ),
   {
-    loading: () => <Spin />,
+    loading: () => (
+      <div className={styles.modalLoader}>
+        <Spin size="large" />
+      </div>
+    ),
   }
 );
 
@@ -38,7 +42,11 @@ const ProductFilter = dynamic(
       (mod) => mod.ProductFilter
     ),
   {
-    loading: () => <Spin />,
+    loading: () => (
+      <div className={styles.modalLoader}>
+        <Spin size="large" />
+      </div>
+    ),
   }
 );
 
@@ -217,22 +225,17 @@ export const Products = () => {
 
       {activeOverlay === 'guid' && (
         <ResultModal
-          title={
-            <p
-              style={{
-                color: '#d9a441',
-                textAlign: 'center',
-                fontSize: '24px',
-              }}>
-              {t('guid')}
-            </p>
-          }
+          title={<p>{t('guid')}</p>}
+          classNames={{
+            header: `${styles.modalTitle}`,
+          }}
+          centered
           open={honeyGuideOpen}
-          onClose={() => {
+          onCancel={() => {
             setHoneyGuideOpen(false);
             setActiveOverlay(null);
           }}
-          closable>
+          closable={{ 'aria-label': 'Custom Close Button' }}>
           <HoneyGuide onFind={handleHoneyGuideFind} />
         </ResultModal>
       )}

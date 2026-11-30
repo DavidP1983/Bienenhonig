@@ -159,6 +159,7 @@ export const AppliedFilterChips = () => {
         <Button
           type="text"
           onClick={clearAllFilters}
+          id={styles.btnReset}
           className={styles.chips__reset}>
           {t('reset')}
         </Button>

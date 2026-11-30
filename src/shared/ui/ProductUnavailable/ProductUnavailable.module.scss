@@ -1,7 +1,7 @@
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/products' as product;
 
 .unavailable {
-  @include product-details-wrapper;
+  @include product.product-details-wrapper;
 
   display: flex;
   flex-direction: column;
@@ -19,7 +19,7 @@
     width: 50px;
     height: 50px;
     border-radius: 100%;
-    background-color: #8080804f;
+    background-color: var(--color-background);
   }
 
   &__package,
@@ -36,12 +36,12 @@
     margin-top: 20px;
     font-size: 25px;
     font-family: var(--font-museoMono);
-    color: var(--text-black);
+    color: var(--color-heading-product);
   }
 
   &__desc {
     text-align: center;
-    color: #6f6262ba;
+    color: var(--color-muted-product);
     font-family: var(--font-museoSans);
   }
 
@@ -61,11 +61,11 @@
 
   &__try,
   &__propose {
-    color: var(--text-black);
+    color: var(--color-text-product);
     font-family: var(--font-museoSans);
   }
 
   &__try {
-    color: #6f6262ba;
+    color: var(--color-muted-product);
   }
 }

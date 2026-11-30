@@ -50,7 +50,9 @@
       color: #365d8a;
       font-size: 13px;
       line-height: 1.5;
-      transition: all 0.2s ease;
+      transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
 
       &:hover {
         border-color: #c9a96e;
@@ -79,10 +81,10 @@
     font-size: 13px;
     font-weight: 500;
 
-    &:hover {
-      background: #fce8e4 !important;
-      border-color: #d9aaa1 !important;
-      color: #873d32 !important;
+    &#btnReset:hover {
+      background: #fce8e4;
+      border-color: #d9aaa1;
+      color: #873d32;
     }
   }
 }
@@ -91,7 +93,7 @@
   .chips {
     &__list {
       width: 100%;
-      justify-content: left;
+      justify-content: flex-start;
     }
   }
 }

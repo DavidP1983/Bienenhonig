@@ -1,97 +1,137 @@
-@use './mixins/mixins' as product;
+@use '@/shared/styles/mixins/index' as product-card;
 @use './media/productCard' as productCardMedia;
 
 .cardItem {
-  @include product.card(column, 100%, 0, none, 330px);
+  --card-background: #fffdf8;
+  --card-border: #f0e3cc;
+  --card-shadow: 0 3px 12px rgb(73 48 30 / 8%);
+  --card-shadow-hover: 0 10px 26px rgb(73 48 30 / 15%);
+  --color-accent: #b7790a;
+  --color-accent-light: #fff3d6;
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: rgb(0 100 0 / 35%) 0 4px 16px;
+  @include product-card.card(column, 100%, 0, none, 330px);
+
+  position: relative;
+  overflow: hidden;
+  background: var(--card-background);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--card-shadow-hover);
+    }
   }
 
-  & .image {
+  // Product image
+
+  .image {
     position: relative;
+    padding: 10px 10px 0;
 
     a {
       display: block;
+      overflow: hidden;
+      border-radius: 10px;
 
       img {
-        @include product.image(10px auto 0 auto);
+        @include product-card.image(0 auto);
+
+        transition: transform 0.35s ease;
       }
     }
 
-    & .bestSeller {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover a img {
+        transform: scale(1.04);
+      }
+    }
+
+    .bestSeller {
       position: absolute;
-      top: 7px;
-      left: 12px;
+      top: 18px;
+      left: 18px;
       z-index: 2;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px;
-      background-color: #49301e;
-      color: #f8e8c5;
-      border-radius: 4px;
-      font-size: 11px;
+      padding: 7px 11px;
+      border-radius: 6px;
+      background: #49301e;
+      color: #fff0c2;
       font-family: var(--font-museoMono);
+      font-size: 10px;
       line-height: 1;
       letter-spacing: 0.5px;
       text-transform: uppercase;
     }
 
-    & .newBadge {
+    .newBadge {
       position: absolute;
-      top: 0;
-      right: -8px;
+      top: 18px;
+      right: 18px;
       z-index: 2;
-      padding: 6px 14px;
-      background: #2563eb;
-      color: #fff;
-      font-size: 11px;
+      padding: 7px 11px;
+      border-radius: 6px;
+      background: #e5a323;
+      color: #49301e;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-      transform: rotate(-30deg);
-      border-radius: 3px;
-      box-shadow: 0 3px 8px rgb(37 99 235 / 25%);
+      box-shadow: 0 2px 7px rgb(73 48 30 / 12%);
       pointer-events: none;
     }
   }
 
+  // Product information
+
   .description {
     display: flex;
-    flex-direction: column;
     flex: 1;
+    flex-direction: column;
+    gap: 13px;
     width: 100%;
-    padding: 10px 18px;
-    gap: 20px;
+    padding: 12px 18px 16px;
 
     .sort {
-      text-align: center;
-      font-size: 20px;
+      margin-block-start: 5px;
+      color: var(--color-heading-product);
       font-family: var(--font-museoBold);
-      margin-block-start: 10px;
-      color: #000;
+      font-size: 20px;
+      line-height: 1.3;
+      text-align: center;
     }
 
     .seller {
-      color: var(--text-color);
+      color: var(--color-muted-product);
       font-family: var(--font-museoBold);
+      font-size: 13px;
 
       span {
+        color: var(--color-text-product);
         font-weight: 600;
       }
     }
 
+    // Product variants
+
     .variants {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
 
       .variant {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 10px;
       }
     }
 
@@ -102,47 +142,113 @@
     .stock,
     .empty {
       display: block;
-      color: #000;
       font-family: var(--font-museoMono);
-      transition: all 0.3s ease;
+    }
+
+    .size {
+      flex-grow: 1;
+      padding: 5px 0;
+      font-size: 13px;
+      color: var(--color-size-product);
+
+      @include product-card.link-hover;
     }
 
     .price {
       display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--color-price-product);
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .discount {
-      color: #0a930a;
-      margin-inline-end: 30px;
+      margin-inline-end: 10px;
+      color: var(--color-discount-product);
+      font-size: 13px;
+      font-weight: 700;
     }
 
-    .review {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-block-start: auto;
-      gap: 12px;
-      transition: all 0.3s ease;
+    .rating {
+      color: var(--color-muted-product);
+      font-size: 13px;
+      display: block;
+      min-width: 65px;
+
+      @include product-card.link-hover;
     }
+
+    .empty {
+      color: var(--color-muted-product);
+      font-size: 13px;
+    }
+
+    // Stock indicators
+
+    .inStock,
+    .outStock {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .indicator {
+        width: 9px;
+        height: 9px;
+        flex-shrink: 0;
+        border-radius: 50%;
+      }
+
+      .units {
+        font-family: var(--font-museoMono);
+        font-size: 12px;
+        font-weight: 600;
+      }
+    }
+
+    .inStock {
+      .indicator {
+        background: var(--status-in-stock-product);
+        box-shadow: 0 0 0 3px rgb(39 103 73 / 12%);
+      }
+
+      .units {
+        color: var(--status-in-stock-product);
+      }
+    }
+
+    .outStock {
+      .indicator {
+        background: var(--status-out-of-stock-product);
+        box-shadow: 0 0 0 3px rgb(155 58 50 / 12%);
+      }
+
+      .units {
+        color: var(--status-out-of-stock-product);
+      }
+    }
+
+    // Honey characteristics
 
     .honeyGuid {
+      position: relative;
       display: flex;
       flex-direction: column;
-      position: relative;
     }
 
     .honeyGuideButton {
       padding: 0;
       border: none;
       background: none;
-      font: inherit;
-      cursor: pointer;
-      box-shadow: unset;
+      color: var(--color-accent);
       font-family: var(--font-museoMono);
-      color: var(--text-color);
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: none;
 
       &:hover {
-        opacity: 0.7;
+        color: var(--color-heading-product);
       }
     }
 
@@ -153,13 +259,14 @@
       right: 0;
       z-index: 5;
       max-height: 0;
-      opacity: 0;
       overflow: hidden;
       margin-top: 0;
       padding: 0 12px;
-      background-color: #fff3cd;
+      opacity: 0;
+      background: #fff8e9;
       color: #4a2600;
-      border: 1px solid #f5d58a;
+      border: 1px solid #f0d7a3;
+      border-radius: 8px;
       transition:
         max-height 0.3s ease,
         opacity 0.25s ease,
@@ -167,11 +274,11 @@
         padding 0.3s ease;
 
       strong {
-        text-align: center;
         display: block;
         margin-bottom: 6px;
-        font-family: var(--font-museoMono);
         color: #604104;
+        font-family: var(--font-museoMono);
+        text-align: center;
       }
 
       p {
@@ -180,15 +287,24 @@
         font-family: var(--font-museoSans);
         font-size: 14px;
         line-height: 1.6;
-        letter-spacing: 0.2px;
       }
 
       &.open {
-        max-height: 200px;
+        max-height: 113px;
+        overflow-y: auto;
+        padding: 15px;
         opacity: 1;
-        margin-top: 8px;
-        padding: 17px;
       }
+    }
+
+    // Honey tags
+
+    .matches {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px;
     }
 
     .bestHoneyMatch,
@@ -196,108 +312,81 @@
       display: inline-flex;
       align-items: center;
       width: fit-content;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 20px;
-      font-size: 12px;
+      font-family: var(--font-museoMono);
+      font-size: 11px;
       line-height: 1.4;
     }
 
-    .matches {
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      gap: 20px;
-    }
-
     .bestHoneyMatch {
-      background-color: #aae2b8;
-      color: #006e0c;
-      font-family: var(--font-museoMono);
+      background: #e5f3e7;
+      color: #276749;
     }
 
     .honeyFlavor {
-      font-family: var(--font-museoMono);
-      background-color: #dbeafe;
-      color: #1d4ed8;
+      background: #fff0d4;
+      color: #8a570b;
     }
 
-    .size {
-      padding: 5px 0;
-      flex-grow: 1;
-    }
+    // Reviews
 
-    .size,
     .review {
-      @include product.link-hover;
-    }
-
-    & .inStock,
-    & .outStock {
       display: flex;
+      justify-content: center;
       align-items: center;
       gap: 10px;
-
-      .indicator {
-        width: 10px;
-        height: 10px;
-        border-radius: 10px;
-        background-color: green;
-      }
-
-      .units {
-        font-family: var(--font-museoMono);
-        color: green;
-      }
-    }
-
-    .outStock {
-      .indicator {
-        background-color: red;
-      }
-
-      .units {
-        color: red;
-      }
+      margin-block-start: auto;
     }
   }
+
+  // Buttons
 
   .btn {
     padding: 10px;
   }
 
-  & .checkOut,
+  .checkOut,
   .outOfOrder {
     display: block;
-    padding: 10px;
-    border: 2px dotted red;
-    border-radius: 20px;
-    margin: 20px 10px 10px;
+    width: calc(100% - 20px);
+    margin: 12px 10px 10px;
+    padding: 11px 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-family: var(--font-museoBold);
+    font-size: 14px;
     text-align: center;
-    background: wheat;
-    color: #000;
-    font-family: var(--font-museoMono);
-    transition: all 0.5s;
-
-    &:hover {
-      color: #fff;
-      background: rgb(1 145 61 / 96.2%);
-    }
-
-    &:active {
-      transform: translateY(12px);
-    }
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
-  .outOfOrder {
-    border: 2px dotted black;
-    background: #6b6258;
-    transition: all 0.5s;
+  .checkOut {
+    background: #b7790a;
     color: #fff;
 
     &:hover {
-      background: darkred;
+      background: #966006;
+      box-shadow: 0 4px 10px rgb(150 96 6 / 20%);
+    }
+
+    &:active {
+      transform: translateY(1px);
     }
   }
+
+  .outOfOrder {
+    border-color: #e4dcd2;
+    background: #eee9e1;
+    color: #786f65;
+  }
+
+  // Horizontal card
 
   &.horizontal {
     display: grid;
@@ -307,22 +396,36 @@
     min-height: 220px;
     padding: 15px;
 
-    & .image {
+    .image {
+      display: grid;
       place-content: center;
+      padding: 0;
     }
 
-    & .description {
+    .description {
       gap: 10px;
+      padding: 0;
     }
 
-    & .btn {
-      width: 50%;
-      justify-self: center;
+    .btn {
       grid-column: 1 / -1;
       grid-row: 2;
+      justify-self: center;
+      width: 50%;
       padding: 0;
     }
   }
 }
 
 @include productCardMedia.product-card-query;
+
+// Respect reduced motion preferences
+
+@media (prefers-reduced-motion: reduce) {
+  .cardItem,
+  .cardItem * {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}

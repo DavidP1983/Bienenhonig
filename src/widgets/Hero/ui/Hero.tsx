@@ -22,7 +22,7 @@ export const Hero = () => {
   });
 
   return (
-    <div className={styles.maintitle}>
+    <div className={styles.hero}>
       <h1
         className={styles.title}
         id="home-page">

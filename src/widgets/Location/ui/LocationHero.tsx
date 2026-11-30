@@ -24,14 +24,16 @@ export const LocationHero = ({
 
   return (
     <section
-      className={styles.location}
+      className={styles.hero}
       aria-labelledby={`location-${city}`}>
       <div className={styles.title}>
-        <div></div>
         <h1 id={`location-${city}`}>
           {t('titlePrefix')} <span>{title}</span> {t('titleSuffix')}
         </h1>
-        <div></div>
+
+        <div className={styles.subtitle}>{t('subtitle')}</div>
+
+        <div className={styles.divider} />
       </div>
 
       <motion.div

@@ -79,7 +79,7 @@ export const ProductContent = ({
   }
   if (!data?.length) {
     return (
-      <div className={styles.noData}>
+      <div className={styles.emptyData}>
         {isHoneyGuideActive ? (
           <>
             <h2>{t('noMatching')}</h2>

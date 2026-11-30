@@ -77,11 +77,10 @@ export const CheckoutForm = () => {
       {contextHolder}
 
       <ResultModal
-        title={
-          <div style={{ textAlign: 'center', fontSize: 30, color: '#2b992b' }}>
-            {tResult('successTitle')}
-          </div>
-        }
+        title={<p>{tResult('successTitle')}</p>}
+        classNames={{
+          header: `${styles.modalTitle}`,
+        }}
         open={modalOpen}
         closable={false}>
         <Result
@@ -143,19 +142,17 @@ export const CheckoutForm = () => {
           />
         </Form.Item>
 
-        <Form.Item className={styles.checkoutForm__btnCover}>
-          <Button
-            type="primary"
-            icon={isPending ? <SyncOutlined spin /> : null}
-            disabled={isPending}
-            htmlType="submit"
-            block
-            className={styles.checkoutForm__btn}>
-            {isPending
-              ? t('placeOrder.placingOrder')
-              : t('placeOrder.placeOrder')}
-          </Button>
-        </Form.Item>
+        <Button
+          type="primary"
+          icon={isPending ? <SyncOutlined spin /> : null}
+          disabled={isPending}
+          htmlType="submit"
+          block
+          className={styles.checkoutForm__btn}>
+          {isPending
+            ? t('placeOrder.placingOrder')
+            : t('placeOrder.placeOrder')}
+        </Button>
       </Form>
     </>
   );

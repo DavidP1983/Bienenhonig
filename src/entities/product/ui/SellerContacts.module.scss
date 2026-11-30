@@ -1,4 +1,4 @@
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/effects' as effects;
 
 .contacts {
   margin-top: 24px;
@@ -22,23 +22,23 @@
       transition: color 0.2s ease;
 
       &:hover {
-        @include hover-glow;
+        @include effects.hover-glow;
       }
 
       &.facebook:hover {
-        @include social-hover(#1877f2);
+        @include effects.social-hover(var(--color-facebook));
       }
 
       &.telegram:hover {
-        @include social-hover(#229ed9);
+        @include effects.social-hover(var(--color-telegram));
       }
 
       &.whatsapp:hover {
-        @include social-hover(#25d366);
+        @include effects.social-hover(var(--color-whatsapp));
       }
 
       &.email:hover {
-        @include social-hover(#64748b);
+        @include effects.social-hover(var(--color-email));
       }
     }
   }

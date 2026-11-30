@@ -1,9 +1,11 @@
 import type { ReviewsResponse } from '@/entities/review/api/review.api';
 import { ReviewsSection } from '@/entities/review/ui/ReviewsSection';
-import { ReviewCreateModal } from '@/features/review-create/ui';
 import { getApiErrorCode } from '@/shared/errors/getApiErrorCode';
 import { ErrorState, SkeletonJSX } from '@/shared/ui';
+import { Spin } from 'antd';
 import { useTranslations } from 'next-intl';
+import dynamic from 'next/dynamic';
+import { useState } from 'react';
 
 import styles from './ProductDetails.module.scss';
 
@@ -17,6 +19,20 @@ type Props = {
   productId: string;
 };
 
+const ReviewCreateModal = dynamic(
+  () =>
+    import('@/features/review-create/ui/ReviewCreateModal').then(
+      (mod) => mod.ReviewCreateModal
+    ),
+  {
+    loading: () => (
+      <div className={styles.modalLoader}>
+        <Spin size="large" />
+      </div>
+    ),
+  }
+);
+
 export const ProductReview = ({
   data,
   isPending,
@@ -27,6 +43,9 @@ export const ProductReview = ({
   resetChangePage,
 }: Props) => {
   const t = useTranslations('ProductReview');
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const closeModal = () => setIsModalOpen(false);
 
   let content;
 
@@ -56,10 +75,21 @@ export const ProductReview = ({
         totalPages={data.totalPages ?? 0}
         averageRating={data.averageRating ?? 0}
         onPageChange={onPageChange}>
-        <ReviewCreateModal
-          productId={productId}
-          resetChangePage={resetChangePage}
-        />
+        <button
+          type="button"
+          className={`btn ${styles.modalBtn}`}
+          onClick={() => setIsModalOpen(true)}>
+          {t('addComment')}
+        </button>
+
+        {isModalOpen && (
+          <ReviewCreateModal
+            isModalOpen={isModalOpen}
+            closeModal={closeModal}
+            productId={productId}
+            resetChangePage={resetChangePage}
+          />
+        )}
       </ReviewsSection>
     );
   }

@@ -1,4 +1,4 @@
-@use '../mixins/mixins' as product;
+@use '@/shared/styles/mixins/products' as product;
 
 @mixin products-query {
   @media (768px <= width <= 992px) {

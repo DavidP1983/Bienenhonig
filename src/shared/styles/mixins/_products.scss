@@ -12,3 +12,9 @@
     flex-flow: row wrap;
   }
 }
+
+@mixin product-details-wrapper {
+  padding: 20px;
+  border: 1px dotted red;
+  border-radius: 10px;
+}

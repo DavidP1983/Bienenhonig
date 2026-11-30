@@ -41,7 +41,7 @@ export const ProductToolBar = ({
           viewMode={viewMode}
           onChangeViewMode={onChangeViewMode}
         />
-        <div className={styles.toolBar__filter}>
+        <div className={styles.toolBar__actions}>
           <Button
             type="default"
             onClick={openProductFilters}

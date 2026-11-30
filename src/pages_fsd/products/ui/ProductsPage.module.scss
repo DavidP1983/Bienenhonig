@@ -1,7 +1,7 @@
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/layout' as layout;
 
 .products {
-  @include section;
+  @include layout.layout;
 }
 
 @media (width <= 768px) {

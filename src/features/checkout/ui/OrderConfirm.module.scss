@@ -1,4 +1,4 @@
-@use '@/shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/index' as *;
 
 .order {
   @include order-list;
@@ -24,7 +24,7 @@
   @include wrapper;
 }
 
-.noData {
+.emptyData {
   @include empty-data;
 }
 
@@ -33,11 +33,8 @@
 
   & .btnConfirmOrder {
     display: block;
-    padding: 15px;
-    line-height: normal;
-    height: auto;
-    width: 100%;
-    background: #0958d9;
+
+    @include primary-button;
   }
 }
 

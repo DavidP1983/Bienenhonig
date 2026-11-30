@@ -1,32 +1,16 @@
 import { Modal } from 'antd';
-import type { ReactNode } from 'react';
+import type { ComponentProps } from 'react';
 
 import styles from './ResultModal.module.scss';
 
-type ResultModalProps = {
-  open: boolean;
-  onClose?: () => void;
-  title: ReactNode;
-  closable: boolean;
-  children: ReactNode;
-};
+type ResultModalProps = ComponentProps<typeof Modal>;
 
-export const ResultModal = ({
-  title,
-  open,
-  onClose,
-  closable,
-  children,
-}: ResultModalProps) => {
+export const ResultModal = ({ children, ...props }: ResultModalProps) => {
   return (
     <Modal
+      {...props}
       className={styles.modal}
-      title={title}
-      centered
-      open={open}
-      closable={closable}
-      footer={null}
-      onCancel={onClose}>
+      footer={null}>
       {children}
     </Modal>
   );

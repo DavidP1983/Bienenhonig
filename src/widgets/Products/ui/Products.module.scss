@@ -1,5 +1,4 @@
-@use './mixins/mixins' as product;
-@use '../../../shared/styles/mixins' as *;
+@use '@/shared/styles/mixins/index' as *;
 @use './media/products' as productsMedia;
 
 .productSection {
@@ -13,7 +12,7 @@
 
   /* Показ карточек в ProductContent */
   & .grid {
-    @include product.container(grid);
+    @include container(grid);
 
     & .card {
       width: min(100%, 360px);
@@ -21,7 +20,7 @@
   }
 
   & .list {
-    @include product.container(flex);
+    @include container(flex);
 
     flex-direction: column;
     gap: 16px;
@@ -39,7 +38,7 @@
   padding: 20px 10px;
 
   h2 {
-    color: var(--text-color);
+    color: var(--color-text);
     font-family: var(--font-museoMono);
   }
 
@@ -63,7 +62,7 @@
     font-family: var(--font-museoMono);
     width: fit-content;
     padding: 8px 15px;
-    border-radius: 20px;
+    border-radius: var(--radius-lg);
     font-size: 12px;
   }
 }
@@ -75,10 +74,10 @@
   margin-top: 20px;
 }
 
-.noData {
+.emptyData {
   text-align: center;
   margin-top: 30px;
-  color: #000;
+  color: var(--color-black);
   font-family: var(--font-museoMono);
 }
 
@@ -91,25 +90,27 @@
   min-height: 420px;
 }
 
+.modalLoader {
+  @include loader-center;
+}
+
 .pagination {
   margin-top: 50px;
   position: sticky;
 }
 
+/* Стили Modal HoneyGuid */
+.modalTitle {
+  @include drawer-title;
+}
+
 /* Стили Drawer */
 .drawerTitle {
-  text-align: center;
-
-  p {
-    color: var(--text-black);
-    font-size: 25px;
-    font-family: var(--font-museoBold);
-  }
+  @include drawer-title;
 }
 
 :global(.ant-drawer-body).drawerBody {
-  padding: 15px !important;
-  overflow: auto;
+  @include drawer-body;
 }
 
 .drawerBtns {
