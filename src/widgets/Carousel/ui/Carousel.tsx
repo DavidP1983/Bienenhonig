@@ -33,7 +33,7 @@ export const Carousel = () => {
   return (
     <section className={styles.carousel}>
       <div className="container">
-        <h2 className={styles.title}>{t('title')}</h2>
+        <h2 className="subtitle">{t('title')}</h2>
         <div className={styles.gallery}>
           <div className="embla">
             <div

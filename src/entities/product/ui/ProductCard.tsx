@@ -183,7 +183,7 @@ export const ProductCard = ({
         <Link
           href={productUrl}
           className={isInStock ? styles.checkOut : styles.outOfOrder}>
-          {isInStock ? t('checkout') : t('outOfStock')}
+          {isInStock ? t('checkout') : t('notify')}
         </Link>
       </div>
     </div>

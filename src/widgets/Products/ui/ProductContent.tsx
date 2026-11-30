@@ -80,17 +80,21 @@ export const ProductContent = ({
   if (!data?.length) {
     return (
       <div className={styles.emptyData}>
-        {isHoneyGuideActive ? (
-          <>
-            <h2>{t('noMatching')}</h2>
-            <Button
-              type="link"
-              onClick={onBackToProducts}>
-              {t('backToAllProducts')}
-            </Button>
-          </>
-        ) : (
-          <h2>{t('noData')}</h2>
+        <h2 className={`subtitle ${styles.subtitle}`}>
+          {isHoneyGuideActive ? t('noMatching') : t('noData')}
+        </h2>
+        <p className={styles.desc}>
+          {isHoneyGuideActive
+            ? t('noMatchingDescription')
+            : t('noDataDescription')}
+        </p>
+
+        {isHoneyGuideActive && (
+          <Button
+            type="link"
+            onClick={onBackToProducts}>
+            {t('backToAllProducts')}
+          </Button>
         )}
       </div>
     );

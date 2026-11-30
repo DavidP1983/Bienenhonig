@@ -1,160 +1,104 @@
 @mixin location-query {
-  @media (width <= 992px) {
-    .location {
-      .gellery {
-        .title {
-          font-size: 70px;
-        }
+  @media (width <= 768px) {
+    .reason {
+      padding: 20px 0;
+
+      .desc {
+        width: 100%;
+      }
+
+      .article {
+        column-count: 1;
       }
     }
-  }
 
-  @media (width <= 768px) {
-    .location {
-      .reason {
-        padding: 20px 0;
-
-        .desc {
-          width: 100%;
-        }
-
-        .article {
-          column-count: 1;
-        }
-      }
-
-      .gellery {
-        padding: 20px 0;
-      }
+    .gallery {
+      padding: 20px 0;
     }
   }
 
   @media (width <= 695px) and (width >= 567px) {
-    .location {
-      .hero {
-        .desc {
-          width: 500px;
-        }
-      }
-
-      .gellery {
-        .title {
-          font-size: 60px;
-        }
-
-        .gellerycontainer {
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        }
+    .hero {
+      .desc {
+        width: 500px;
       }
     }
-  }
 
-  @media (width <= 613px) and (width >= 567px) {
-    .location {
-      .gellery {
-        .title {
-          font-size: 50px;
-        }
-      }
+    .galleryContainer {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     }
   }
 
   @media (width <= 576px) {
-    .location {
-      .hero {
-        .desc {
-          width: 430px;
-        }
+    .hero {
+      .desc {
+        width: 430px;
       }
+    }
 
-      .reason {
-        padding: 20px 0;
-      }
+    .reason {
+      padding: 20px 0;
+    }
 
-      .gellery {
-        .title {
-          font-size: 50px;
-        }
-
-        .gellerycontainer {
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        }
-      }
+    .galleryContainer {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     }
   }
 
   @media (width <= 550px) and (width >= 321px) {
-    .location {
-      .gellery {
-        .gellerycontainer {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
+    .gallery {
+      .galleryContainer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
 
-          .items {
-            width: 75%;
-          }
+        .items {
+          width: 75%;
         }
       }
     }
   }
 
   @media (width <= 475px) and (width >= 321px) {
-    .location {
-      .hero {
-        .title {
-          margin-bottom: 16px;
-        }
+    .hero {
+      .title {
+        margin-bottom: 16px;
+      }
 
-        .addr {
-          flex-direction: column;
-          font-size: 25px;
+      .addr {
+        flex-direction: column;
+        font-size: 25px;
 
-          .clover {
-            width: 80px;
-            height: 80px;
-          }
-        }
-
-        .desc {
-          width: 350px;
+        .clover {
+          width: 80px;
+          height: 80px;
         }
       }
 
-      .gellery {
-        .title {
-          font-size: 35px;
-        }
+      .desc {
+        width: 350px;
       }
     }
   }
 
   @media (width <= 391px) and (width >= 321px) {
-    .location {
-      .hero {
-        .desc {
-          width: 300px;
-        }
+    .hero {
+      .desc {
+        width: 300px;
       }
+    }
 
-      .reason {
-        .title {
-          font-size: 37px;
-        }
+    .reason {
+      .title {
+        font-size: 37px;
       }
+    }
 
-      .gellery {
-        .gellerycontainer {
-          .items {
-            width: 89%;
-          }
-        }
-      }
-
-      .accordion {
-        .title {
-          font-size: 35px;
+    .gallery {
+      .galleryContainer {
+        .items {
+          width: 89%;
         }
       }
     }

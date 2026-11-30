@@ -10,7 +10,7 @@ export const LocationReason = ({ description }: Partial<LocationType>) => {
 
   return (
     <section className={styles.reason}>
-      <h2 className={styles.title}>{t('title')}</h2>
+      <h2 className="subtitle">{t('title')}</h2>
       <p className={styles.desc}>{description}</p>
       <Link
         href="/products"

@@ -1,5 +1,6 @@
 'use client';
 import type { CloudinaryImage } from '@/shared/types/types';
+import { ProductImage } from '@/shared/ui/ProductImage/ProductImage';
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -7,7 +8,6 @@ import { useTranslations } from 'next-intl';
 import { useRef } from 'react';
 import { Video } from './Video';
 
-import { ProductImage } from '@/shared/ui/ProductImage/ProductImage';
 import styles from './Location.module.scss';
 
 type LocationGalleryProps = {
@@ -25,7 +25,7 @@ export const LocationGallery = ({ galleryImage }: LocationGalleryProps) => {
   useGSAP(
     () => {
       gsap.fromTo(
-        '.title',
+        '.subtitle',
         {
           x: -500,
           opacity: 0,
@@ -60,10 +60,10 @@ export const LocationGallery = ({ galleryImage }: LocationGalleryProps) => {
 
   return (
     <section
-      className={styles.gellery}
+      className={styles.gallery}
       ref={container}>
-      <h2 className={`title ${styles.title}`}>{t('title')}</h2>
-      <div className={styles.gellerycontainer}>
+      <h2 className="subtitle">{t('title')}</h2>
+      <div className={styles.galleryContainer}>
         {updatedGallery.map((item) => (
           <div
             className={`box ${styles.items}`}

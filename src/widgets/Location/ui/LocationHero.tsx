@@ -27,7 +27,9 @@ export const LocationHero = ({
       className={styles.hero}
       aria-labelledby={`location-${city}`}>
       <div className={styles.title}>
-        <h1 id={`location-${city}`}>
+        <h1
+          id={`location-${city}`}
+          className="title">
           {t('titlePrefix')} <span>{title}</span> {t('titleSuffix')}
         </h1>
 

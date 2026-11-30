@@ -56,17 +56,21 @@ export const CheckoutPage = () => {
       <div className="container">
         <h1
           id="checkout"
-          className={`title ${styles.checkout__title}`}>
+          className="title">
           {t('title')}
         </h1>
         <p className={styles.checkout__details}>{t('details')}</p>
         <div className={styles.checkout__blocks}>
           <div className={styles.shipping}>
-            <h2 className={styles.subTitle}>{t('shippingDetails')}</h2>
+            <h2 className={`subtitle ${styles.subTitle}`}>
+              {t('shippingDetails')}
+            </h2>
             <CheckoutForm />
           </div>
           <div className={styles.summery}>
-            <h2 className={styles.subTitle}>{t('orderSummary')}</h2>
+            <h2 className={`subtitle ${styles.subTitle}`}>
+              {t('orderSummary')}
+            </h2>
             <div className={styles.items}>
               {summary}
               {cartOrder.length > 0 && (

@@ -4,9 +4,11 @@ import { Location } from '@/widgets/Location/ui';
 
 export const LocationPage = (props: LocationType) => {
   return (
-    <>
-      <Location {...props} />
-      <ScrollToTop />
-    </>
+    <div>
+      <div className="container">
+        <Location {...props} />
+        <ScrollToTop />
+      </div>
+    </div>
   );
 };

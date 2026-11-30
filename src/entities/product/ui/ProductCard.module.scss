@@ -368,11 +368,13 @@
 
   .checkOut {
     background: #b7790a;
-    color: #fff;
+    color: var(--color-text);
 
-    &:hover {
-      background: #966006;
-      box-shadow: 0 4px 10px rgb(150 96 6 / 20%);
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: #966006;
+        box-shadow: 0 4px 10px rgb(150 96 6 / 20%);
+      }
     }
 
     &:active {
@@ -384,6 +386,14 @@
     border-color: #e4dcd2;
     background: #eee9e1;
     color: #786f65;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--color-text);
+        background: #966006;
+        box-shadow: 0 4px 10px rgb(150 96 6 / 20%);
+      }
+    }
   }
 
   // Horizontal card

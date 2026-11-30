@@ -24,12 +24,12 @@ export const Hero = () => {
   return (
     <div className={styles.hero}>
       <h1
-        className={styles.title}
+        className={`title ${styles.heroTitle}`}
         id="home-page">
         {t('title')}{' '}
       </h1>
       <h1
-        className={styles.subtitle}
+        className={`title ${styles.subtitle}`}
         id="home-page">
         {subtitle}
         <ul
