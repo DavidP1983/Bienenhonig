@@ -1,0 +1,13 @@
+@use '@/shared/styles/mixins/index' as *;
+
+.btn:global(.ant-btn-variant-outlined) {
+  height: 45px;
+}
+
+.modalTitle {
+  @include drawer-title;
+}
+
+.modalLoader {
+  @include loader-center;
+}

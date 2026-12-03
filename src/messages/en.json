@@ -192,9 +192,7 @@
     "title": "Product Catalog"
   },
   "Products": {
-    "showingItems": "Showing {showingItems} – {showingPerPage} of {total} items",
-    "filter": "Filter",
-    "guid": "Honey Guide"
+    "showingItems": "Showing {showingItems} – {showingPerPage} of {total} items"
   },
   "ProductFilter": {
     "searchByArticle": "Search by Article",
@@ -212,7 +210,9 @@
     "apply": "Apply filters",
     "showResults": "Show {count} results",
     "range": "Price Range",
-    "activeFilters": "Active filters"
+    "activeFilters": "Active filters",
+    "filter": "Filter",
+    "guid": "Honey Guide"
   },
   "HoneyGuide": {
     "title": "Find your perfect honey",

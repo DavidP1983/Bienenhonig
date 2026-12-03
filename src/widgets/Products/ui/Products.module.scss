@@ -101,38 +101,9 @@
   min-height: 420px;
 }
 
-.modalLoader {
-  @include loader-center;
-}
-
 .pagination {
   margin-top: 50px;
   position: sticky;
-}
-
-/* Стили Modal HoneyGuid */
-.modalTitle {
-  @include drawer-title;
-}
-
-/* Стили Drawer */
-.drawerTitle {
-  @include drawer-title;
-}
-
-:global(.ant-drawer-body).drawerBody {
-  @include drawer-body;
-}
-
-.drawerBtns {
-  margin-top: 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  p {
-    text-decoration: underline;
-  }
 }
 
 @include productsMedia.products-query;

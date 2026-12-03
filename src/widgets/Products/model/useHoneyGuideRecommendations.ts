@@ -1,54 +1,20 @@
 import { matchHoneyGuideProducts } from '@/entities/product/lib';
-import type {
-  HoneyGuideAttributes,
-  Product,
-} from '@/entities/product/model/types';
-import { Dispatch, SetStateAction, useMemo, useState } from 'react';
+import type { Product } from '@/entities/product/model/types';
+import { useHoneyGuideStore } from '@/features/product-filters/model/guide.store';
+import { useMemo } from 'react';
 
-interface Props {
-  data: Product[] | undefined;
-  setActiveOverlay: Dispatch<SetStateAction<'filter' | 'guid' | null>>;
-}
-
-export const useHoneyGuideRecommendation = ({
-  data: products,
-  setActiveOverlay,
-}: Props) => {
-  const [honeyGuideOpen, setHoneyGuideOpen] = useState(false);
-  const [honeyGuideAttributes, setHoneyGuideAttributes] =
-    useState<HoneyGuideAttributes | null>(null);
-
-  const handleOpenHoneyGuid = () => {
-    setActiveOverlay('guid');
-    setHoneyGuideOpen(true);
-  };
-
-  const handleHoneyGuideFind = (attributes: HoneyGuideAttributes) => {
-    setHoneyGuideAttributes(attributes);
-    setHoneyGuideOpen(false);
-  };
-
+export const useHoneyGuideRecommendation = (data: Product[] | undefined) => {
+  const attributes = useHoneyGuideStore((state) => state.attributes);
   const recommendedProducts = useMemo(() => {
-    if (!products || !honeyGuideAttributes) return [];
+    if (!data || !attributes) return [];
 
-    return matchHoneyGuideProducts(products, honeyGuideAttributes);
-  }, [products, honeyGuideAttributes]);
+    return matchHoneyGuideProducts(data, attributes);
+  }, [data, attributes]);
 
-  const isHoneyGuideActive = honeyGuideAttributes !== null;
-
-  const handleBackToProducts = () => {
-    setActiveOverlay(null);
-    setHoneyGuideAttributes(null);
-  };
+  const isHoneyGuideActive = attributes !== null;
 
   return {
-    honeyGuideOpen,
-    setHoneyGuideOpen,
-    honeyGuideAttributes,
-    handleOpenHoneyGuid,
     recommendedProducts,
     isHoneyGuideActive,
-    handleHoneyGuideFind,
-    handleBackToProducts,
   };
 };

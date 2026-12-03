@@ -1,0 +1,35 @@
+@use '@/shared/styles/mixins/index' as *;
+
+.drawerTitle {
+  @include drawer-title;
+}
+
+:global(.ant-drawer-body).drawerBody {
+  @include drawer-body;
+}
+
+.drawerBtns {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  p {
+    text-decoration: underline;
+  }
+}
+
+.modalLoader {
+  @include loader-center;
+}
+
+.btn:global(.ant-btn-variant-outlined) {
+  height: 45px;
+
+  :global(.ant-btn-icon) {
+    .icon {
+      font-size: 20px;
+      color: var(--color-black);
+    }
+  }
+}

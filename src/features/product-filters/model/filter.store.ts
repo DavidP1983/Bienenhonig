@@ -1,12 +1,7 @@
 import { create } from 'zustand';
-import type {
-  CombineFilter,
-  DraftFilter,
-  IFilter,
-  SearchFilter,
-} from './types';
+import type { CombineFilter, DraftFilter, IFilter } from './types';
 
-const initialFilter: CombineFilter = {
+export const initialFilter: CombineFilter = {
   select: '',
   checkbox: [],
   minPrice: null,
@@ -20,21 +15,12 @@ const initialDraft: DraftFilter = {
   maxPrice: null,
 };
 
-const initialSearch: SearchFilter = {
-  pageSearch: '',
-};
-
 export const useFilter = create<IFilter>()((set) => ({
-  search: initialSearch,
+  search: '',
   filter: initialFilter,
   draft: initialDraft,
 
-  setSearch: (value: string) =>
-    set({
-      search: {
-        pageSearch: value,
-      },
-    }),
+  setSearch: (value: string) => set({ search: value }),
 
   handleSelect: <K extends keyof DraftFilter>(key: K, value: DraftFilter[K]) =>
     set((state) => ({

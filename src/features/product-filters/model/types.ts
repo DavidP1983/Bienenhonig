@@ -5,16 +5,12 @@ export interface CombineFilter {
   maxPrice: number | null;
 }
 
-export interface SearchFilter {
-  pageSearch: string;
-}
-
 export type DraftFilter = CombineFilter;
 
 export interface IFilter {
   filter: CombineFilter;
   draft: DraftFilter;
-  search: SearchFilter;
+  search: string;
 
   handleSelect: <K extends keyof DraftFilter>(
     key: K,

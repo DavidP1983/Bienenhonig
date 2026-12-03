@@ -1,5 +1,6 @@
 import type { Product } from '@/entities/product/model/types';
 import { ProductCard } from '@/entities/product/ui';
+import { useHoneyGuideStore } from '@/features/product-filters/model/guide.store';
 import { getApiErrorCode } from '@/shared/errors/getApiErrorCode';
 import { Button, ErrorState } from '@/shared/ui';
 import { Spin } from 'antd';
@@ -7,12 +8,8 @@ import { AnimatePresence } from 'motion/react';
 import * as motion from 'motion/react-client';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
-import type {
-  HoneyGuideProps,
-  QueryProps,
-  ReviewSummeryProps,
-  ViewMode,
-} from '../model/types';
+import { useShallow } from 'zustand/react/shallow';
+import type { QueryProps, ReviewSummeryProps, ViewMode } from '../model/types';
 
 import styles from './Products.module.scss';
 
@@ -24,8 +21,6 @@ type Props = {
   query: QueryProps;
   reviews: ReviewSummeryProps;
   viewMode: ViewMode;
-  onBackToProducts: () => void;
-  honeyGuide: HoneyGuideProps;
 };
 
 export const ProductContent = ({
@@ -33,15 +28,21 @@ export const ProductContent = ({
   query,
   reviews,
   viewMode,
-  onBackToProducts,
-  honeyGuide,
 }: Props) => {
   const t = useTranslations('ProductCard');
+  console.log('re-render cards');
 
   const { isPending, isError, error, onRetry } = query;
   const { data, bestSellerIds } = products;
   const { reviewSummary } = reviews;
-  const { isHoneyGuideActive, honeyGuideAttributes } = honeyGuide;
+
+  const { isHoneyGuideActive, attributes, reset } = useHoneyGuideStore(
+    useShallow((state) => ({
+      attributes: state.attributes,
+      isHoneyGuideActive: state.attributes !== null,
+      reset: state.reset,
+    }))
+  );
 
   /* Выбрал Map который создается один раз и для быстрого поиска карточки и его рейтинга по _id */
   const reviewSummaryMap = useMemo(
@@ -92,7 +93,7 @@ export const ProductContent = ({
         {isHoneyGuideActive && (
           <Button
             type="link"
-            onClick={onBackToProducts}>
+            onClick={reset}>
             {t('backToAllProducts')}
           </Button>
         )}
@@ -113,7 +114,7 @@ export const ProductContent = ({
 
           <Button
             type="link"
-            onClick={onBackToProducts}
+            onClick={reset}
             className={styles.btn}>
             {t('backToAllProducts')}
           </Button>
@@ -143,7 +144,7 @@ export const ProductContent = ({
                 isBestSeller={bestSellerIdSet.has(product._id.toString())}
                 isPriority={index === 0}
                 honeyGuide={{
-                  attributes: honeyGuideAttributes,
+                  attributes: attributes ?? undefined,
                   isBestMatch: isHoneyGuideActive && index === 0,
                 }}
               />

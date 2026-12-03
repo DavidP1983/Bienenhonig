@@ -22,15 +22,6 @@
     align-items: center;
     gap: 10px;
   }
-
-  &__btn:global(.ant-btn-variant-outlined) {
-    height: 45px;
-  }
-
-  &__icon {
-    font-size: 20px;
-    color: var(--text-black);
-  }
 }
 
 @include productsMedia.products-query;

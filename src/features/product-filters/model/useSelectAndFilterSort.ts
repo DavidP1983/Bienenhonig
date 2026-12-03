@@ -1,6 +1,6 @@
-import { Product } from '@/entities/product/model/types';
+import type { Product } from '@/entities/product/model/types';
 import { useMemo } from 'react';
-import { CombineFilter, SearchFilter } from './types';
+import type { CombineFilter } from './types';
 
 /* By Alphabetic */
 const sortByAlphabetic = (data: Product[]) => {
@@ -70,18 +70,18 @@ const filterStrategies = [categoriesFilter, priceFilter, sortFilter];
 export const useSelectAndFilterSort = (
   data: Product[] | undefined,
   filter: CombineFilter,
-  search: SearchFilter
+  search: string
 ) => {
   const searchData = useMemo(() => {
     const products = data ?? [];
-    const query = search.pageSearch.trim().toLocaleLowerCase();
+    const query = search.trim().toLocaleLowerCase();
 
     if (!query) return products;
 
     return products.filter((item) =>
       item.slug.toLocaleLowerCase().includes(query)
     );
-  }, [data, search.pageSearch]);
+  }, [data, search]);
 
   const filteredData = useMemo(() => {
     return filterStrategies.reduce(

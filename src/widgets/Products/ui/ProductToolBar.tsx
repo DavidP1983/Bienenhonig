@@ -1,5 +1,7 @@
-import { BsSliders2 } from '@/shared/assets/icons';
-import { Button } from '@/shared/ui';
+import {
+  ProductFilterDrawer,
+  ProductHoneyGuide,
+} from '@/features/product-filters/ui';
 import { useTranslations } from 'next-intl';
 import type { ViewMode } from '../model/types';
 import { ProductViewToggle } from './ProductViewToggle';
@@ -12,22 +14,20 @@ type ProductToolBarProps = {
   total: number;
   viewMode: ViewMode;
   onChangeViewMode: (mode: ViewMode) => void;
-  openProductFilters: () => void;
-  openHoneyGuid: () => void;
   isHoneyGuideActive: boolean;
   shouldShowProductResults: boolean;
+  resultCount: number;
 };
 
 export const ProductToolBar = ({
   page,
   pageSize,
   total,
-  openProductFilters,
-  openHoneyGuid,
   onChangeViewMode,
   viewMode,
   isHoneyGuideActive,
   shouldShowProductResults,
+  resultCount,
 }: ProductToolBarProps) => {
   const t = useTranslations('Products');
 
@@ -42,22 +42,11 @@ export const ProductToolBar = ({
           onChangeViewMode={onChangeViewMode}
         />
         <div className={styles.toolBar__actions}>
-          <Button
-            type="default"
-            onClick={openProductFilters}
-            disabled={isHoneyGuideActive}
-            className={styles.toolBar__btn}
-            icon={<BsSliders2 className={styles.toolBar__icon} />}>
-            {t('filter')}
-          </Button>
-          <Button
-            type="default"
-            onClick={openHoneyGuid}
-            className={styles.toolBar__btn}
-            aria-expanded={isHoneyGuideActive}
-            aria-controls="honey-guide-modal">
-            {t('guid')}
-          </Button>
+          <ProductFilterDrawer
+            isHoneyGuideActive={isHoneyGuideActive}
+            resultCount={resultCount}
+          />
+          <ProductHoneyGuide />
         </div>
       </div>
       {shouldShowProductResults && (
