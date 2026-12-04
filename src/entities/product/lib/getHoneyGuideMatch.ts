@@ -11,6 +11,8 @@ export const getHoneyGuideMatch = (
 ): HoneyGuideMatch => {
   const guide = product.honeyGuide;
 
+  const recommendedUses = new Set(guide?.recommendedUses);
+
   if (!guide) {
     return {
       flavorMatch: false,
@@ -24,7 +26,7 @@ export const getHoneyGuideMatch = (
       guide.flavorPreference === attributes.flavorPreference,
 
     matchingUses: attributes.recommendedUses.filter((use) =>
-      guide.recommendedUses.includes(use)
+      recommendedUses.has(use)
     ),
   };
 };

@@ -4,6 +4,8 @@ export const matchHoneyGuideProducts = (
   products: Product[],
   attributes: HoneyGuideAttributes
 ): Product[] => {
+  const recommendedUsesSet = new Set(attributes.recommendedUses);
+
   return products
     .filter((product) => {
       const guide = product.honeyGuide;
@@ -12,21 +14,19 @@ export const matchHoneyGuideProducts = (
         product.isActive &&
         product.variants.some((variant) => variant.quantity > 0) &&
         guide !== undefined &&
-        attributes.recommendedUses.some((use) =>
-          guide.recommendedUses.includes(use)
-        )
+        guide.recommendedUses.some((use) => recommendedUsesSet.has(use))
       );
     })
     .map((product) => {
-      const guide = product.honeyGuide!;
+      const { flavorPreference, recommendedUses } = product.honeyGuide!;
 
-      const matchingUses = attributes.recommendedUses.filter((use) =>
-        guide.recommendedUses.includes(use)
+      const matchingUses = recommendedUses.filter((use) =>
+        recommendedUsesSet.has(use)
       ).length;
 
       const flavorMatch =
         attributes.flavorPreference !== null &&
-        guide.flavorPreference === attributes.flavorPreference;
+        flavorPreference === attributes.flavorPreference;
 
       return {
         product,

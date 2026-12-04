@@ -7,7 +7,6 @@ import { ReviewRating } from '@/shared/ui';
 import { ProductImage } from '@/shared/ui/ProductImage/ProductImage';
 import type { ViewMode } from '@/widgets/Products/model/types';
 import { useTranslations } from 'next-intl';
-import { getHoneyGuideMatch } from '../lib/getHoneyGuideMatch';
 import type { HoneyGuideAttributes, Product } from '../model/types';
 import { HoneyGuideExplanation } from './HoneyGuideExplanation';
 
@@ -45,47 +44,6 @@ export const ProductCard = ({
 
   const isInStock = product.variants.some((variant) => variant.quantity > 0);
   const isNew = isNewProduct(product.createdAt);
-
-  /* Отображения предпочтения выбора в карточке */
-  const honeyGuideMatch = attributes
-    ? getHoneyGuideMatch(product, attributes)
-    : null;
-
-  const shouldShowHoneyGuideExplanation =
-    honeyGuideMatch !== null &&
-    (honeyGuideMatch.flavorMatch || honeyGuideMatch.matchingUses.length > 0);
-
-  const matchingUsesText =
-    honeyGuideMatch?.matchingUses.map((use) =>
-      tHoneyGuide(`recommendedUses.${use}`)
-    ) ?? [];
-
-  const flavorText = honeyGuideMatch?.flavorMatch
-    ? tHoneyGuide(`flavors.${attributes!.flavorPreference}`)
-    : null;
-
-  const explanationText = (() => {
-    if (matchingUsesText.length > 0 && flavorText) {
-      return tHoneyGuide('explanation.both', {
-        uses: matchingUsesText.join(', '),
-        flavor: flavorText,
-      });
-    }
-
-    if (matchingUsesText.length > 0) {
-      return tHoneyGuide('explanation.uses', {
-        uses: matchingUsesText.join(', '),
-      });
-    }
-
-    if (flavorText) {
-      return tHoneyGuide('explanation.flavor', {
-        flavor: flavorText,
-      });
-    }
-
-    return null;
-  })();
 
   return (
     <div className={`${styles.cardItem} ${viewCardMode}`}>
@@ -162,12 +120,13 @@ export const ProductCard = ({
           </Link>
         </div>
 
-        {shouldShowHoneyGuideExplanation && explanationText && (
+        {attributes && (
           <HoneyGuideExplanation
             productTitle={tHoneyGuide('explanation.title', {
               product: product.title,
             })}
-            explanationText={explanationText}
+            attributes={attributes}
+            product={product}
           />
         )}
 

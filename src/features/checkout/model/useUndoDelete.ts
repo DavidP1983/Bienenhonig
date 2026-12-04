@@ -9,10 +9,11 @@ type UndoDeleteProps = {
 export const useUndoDelete = ({ cartOrder, removeOrder }: UndoDeleteProps) => {
   /* Храним удаленные товары до определенного времени */
   const [pendingDeletes, setPendingDeletes] = useState<string[]>([]);
+  const pendingDeletesSet = new Set(pendingDeletes);
 
   /* фильтруем из cartOrder те, чьи ID есть в pendingDeletes */
   const visibleCartOrder = cartOrder.filter(
-    (item) => !pendingDeletes.includes(item.id)
+    (item) => !pendingDeletesSet.has(item.id)
   );
 
   /* Удаление товара из корзины и отображение undo-message */

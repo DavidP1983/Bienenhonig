@@ -30,7 +30,6 @@ export const ProductContent = ({
   viewMode,
 }: Props) => {
   const t = useTranslations('ProductCard');
-  console.log('re-render cards');
 
   const { isPending, isError, error, onRetry } = query;
   const { data, bestSellerIds } = products;
