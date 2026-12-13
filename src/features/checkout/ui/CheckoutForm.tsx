@@ -1,17 +1,28 @@
 'use client';
-import { useCartOrder } from '@/entities/cart';
+import { useCartOrderStore } from '@/entities/cart';
 import { Link } from '@/i18n/navigation';
-import { Button, ResultModal } from '@/shared/ui';
+import { ResultModal } from '@/shared/ui';
+import {
+  Button,
+  Col,
+  Form,
+  Input,
+  Result,
+  Row,
+  Space,
+} from '@/shared/utils/antdComponents';
 import { SyncOutlined } from '@ant-design/icons';
-import { Col, Form, Input, Result, Row, Space } from 'antd';
 import { useTranslations } from 'next-intl';
 import { useShallow } from 'zustand/react/shallow';
 import {
   getCheckoutAddressFields,
   getCheckoutFormFields,
 } from '../config/checkoutForm.config';
-import type { CheckoutFormValues, CreateOrderPayload } from '../model/types';
-import { useCreateOrder } from '../model/useCreateOrder';
+import { useCreateOrder } from '../model/queries/useCreateOrder';
+import type {
+  CheckoutFormValues,
+  CreateOrderPayload,
+} from '../model/types/types';
 import { RenderField } from './RenderField';
 
 import styles from './CheckoutForm.module.scss';
@@ -35,7 +46,7 @@ export const CheckoutForm = () => {
   } = useCreateOrder();
 
   const { cartOrder, clearCart, idempotencyKey, setIdempotencyKey } =
-    useCartOrder(
+    useCartOrderStore(
       useShallow((state) => ({
         idempotencyKey: state.idempotencyKey,
         cartOrder: state.cartOrder,

@@ -1,11 +1,7 @@
 'use client';
-import { SupportContactForm } from '@/features/support-contact/ui';
+import { SupportContactForm } from '@/features/support-contact';
+import { SupportCategories, SupportFAQ, SupportHero } from '@/widgets/Support';
 import type { TCategory } from '@/widgets/Support/model/types';
-import {
-  SupportCategories,
-  SupportFAQ,
-  SupportHero,
-} from '@/widgets/Support/ui';
 import { useRef, useState } from 'react';
 
 import styles from './Support.module.scss';

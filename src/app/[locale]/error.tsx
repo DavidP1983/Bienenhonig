@@ -1,5 +1,5 @@
 'use client';
-import { ErrorState } from '@/shared/ui/ErrorState';
+import { ErrorState } from '@/shared/ui';
 import { useRouter } from 'next/navigation';
 
 export default function ErrorWrapper() {

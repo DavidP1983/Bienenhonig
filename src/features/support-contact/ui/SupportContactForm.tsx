@@ -1,11 +1,17 @@
 'use client';
-import { Button, ResultModal } from '@/shared/ui';
-import { SyncOutlined } from '@ant-design/icons';
-import { Form, Input, Result, Space } from 'antd';
+import { ResultModal } from '@/shared/ui';
+import {
+  Button,
+  Form,
+  Input,
+  Result,
+  Space,
+} from '@/shared/utils/antdComponents';
+import SyncOutlined from '@ant-design/icons/SyncOutlined';
 import { useTranslations } from 'next-intl';
 import { getSupportFormFields } from '../config/supportForm.config';
-import type { SupportFormValues } from '../model/types';
-import { useCreateTicket } from '../model/useCreateTicket';
+import { useCreateTicket } from '../model/queries/useCreateTicket';
+import type { SupportFormValues } from '../model/types/types';
 
 import styles from './SupportContactForm.module.scss';
 

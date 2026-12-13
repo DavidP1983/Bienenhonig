@@ -1,6 +1,6 @@
 import { IoLocation } from '@/shared/assets/icons';
 import type { CloudinaryImage } from '@/shared/types/types';
-import { ProductImage } from '@/shared/ui/ProductImage/ProductImage';
+import { ProductImage } from '@/shared/ui';
 import * as motion from 'motion/react-client';
 import { useTranslations } from 'next-intl';
 import { fadeIn, fadeUp } from '../animation/location.animations';
@@ -67,7 +67,7 @@ export const LocationHero = ({
           <ProductImage
             className={styles.clover}
             image={galleryImage[0]}
-            alt={galleryImage[0].alt ?? ''}
+            alt={galleryImage[0]?.alt ?? ''}
             width={250}
             height={150}
             priority

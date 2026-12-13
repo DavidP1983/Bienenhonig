@@ -1,23 +1,14 @@
 import { api } from '@/shared/api/client';
-import type { Review, ReviewSummery } from '../model/type';
-
-export type CreateReviewData = Pick<
+import type {
+  CreateReviewData,
   Review,
-  'name' | 'city' | 'title' | 'rating' | 'comment' | 'productId'
->;
-
-export type ReviewsResponse = {
-  reviews: Review[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-  averageRating: number;
-};
+  ReviewSummary,
+  ReviewsResponse,
+} from '../model/types/types';
 
 export const reviewApi = {
   getReviewRatingSummary: (signal?: AbortSignal) =>
-    api.get<ReviewSummery[]>('/api/reviews/ratings', { signal }),
+    api.get<ReviewSummary[]>('/api/reviews/ratings', { signal }),
 
   getReviewsByProduct: (
     productId: string,

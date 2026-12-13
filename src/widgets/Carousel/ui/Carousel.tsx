@@ -1,5 +1,5 @@
 'use client';
-import { ProductImage } from '@/shared/ui/ProductImage/ProductImage';
+import { ProductImage } from '@/shared/ui';
 import Autoplay from 'embla-carousel-autoplay';
 import ClassNames from 'embla-carousel-class-names';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -50,6 +50,8 @@ export const Carousel = () => {
                       image={item}
                       width={376}
                       height={304}
+                      sizes="(max-width: 48rem) 50vw, 24rem"
+                      quality={60}
                     />
                   </div>
                 ))}

@@ -1,5 +1,5 @@
-import type { Variants } from '@/entities/product/model/types';
-import { useState } from 'react';
+import type { Variants } from '@/entities/product';
+import { useEffect, useState } from 'react';
 
 /* Ленивая загрузка */
 const getInitialVariant = (
@@ -17,15 +17,33 @@ export const useProductPurchase = (
     string | undefined
   >(() => getInitialVariant(firstAvailableVariant, size)?.size);
 
-  const [quantity, setQuantity] = useState(1);
+  // const [quantity, setQuantity] = useState(1);
   const [selectedItems, setSelectedItems] = useState<
     { size: string; quantity: number }[]
   >([]);
+
+  /* Синхронизация выбранного варианта с актуальным variants, а так же при получении новых данных */
+  useEffect(() => {
+    const currentVariant = firstAvailableVariant.find(
+      (variant) => variant.size === selectedVariantSize
+    );
+
+    if (currentVariant) return;
+
+    setSelectedVariantSize(
+      getInitialVariant(firstAvailableVariant, size)?.size
+    );
+    // setQuantity(1);
+  }, [firstAvailableVariant, size, selectedVariantSize]);
 
   const selectedVariant =
     firstAvailableVariant.find(
       (variant) => variant.size === selectedVariantSize
     ) ?? getInitialVariant(firstAvailableVariant, size);
+
+  const quantity =
+    selectedItems.find((item) => item.size === selectedVariant?.size)
+      ?.quantity ?? 1;
 
   /* Ф-ия по добавления выбранного варианта в список*/
   const handleVariantChange = (size: string) => {
@@ -47,7 +65,7 @@ export const useProductPurchase = (
     );
 
     setSelectedVariantSize(variant.size);
-    setQuantity(nextQuantity);
+    // setQuantity(nextQuantity);
 
     /* Если у нас еще нет в нашем состоянии элемента  то добавляем его с начальным значением счетчика 1*/
     if (!existingItem) {
@@ -81,7 +99,7 @@ export const useProductPurchase = (
 
     const nextQuantity = Math.max(1, quantity - 1);
 
-    setQuantity(nextQuantity);
+    // setQuantity(nextQuantity);
     updateSelectedQuantity(selectedVariant.size, nextQuantity);
   };
 
@@ -92,7 +110,7 @@ export const useProductPurchase = (
 
     const nextQuantity = Math.min(selectedVariant.quantity, quantity + 1);
 
-    setQuantity(nextQuantity);
+    // setQuantity(nextQuantity);
     updateSelectedQuantity(selectedVariant.size, nextQuantity);
   };
 
@@ -103,7 +121,7 @@ export const useProductPurchase = (
     );
     setSelectedItems(updatedItems);
     if (updatedItems.length === 0) {
-      setQuantity(1);
+      // setQuantity(1);
       setSelectedVariantSize(
         getInitialVariant(firstAvailableVariant, size)?.size
       );
@@ -113,7 +131,7 @@ export const useProductPurchase = (
   /* Очистка листа от выбранных товаров после их добавления в корзину */
   const removeAllItemsAfterAddToCart = () => {
     setSelectedItems([]);
-    setQuantity(1);
+    // setQuantity(1);
     setSelectedVariantSize(
       getInitialVariant(firstAvailableVariant, size)?.size
     );

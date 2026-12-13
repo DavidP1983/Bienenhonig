@@ -1,0 +1,155 @@
+@use '@/shared/styles/mixins/products' as product;
+
+.detailsContent {
+  @include product.product-details-wrapper;
+
+  &__gallery {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    .magnifier {
+      width: 60% !important;
+    }
+
+    img {
+      object-fit: cover;
+      aspect-ratio: 4 / 7;
+      border-radius: 20px;
+      box-shadow: rgb(0 0 0 / 56%) 0 22px 70px 4px;
+    }
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 17px;
+      color: var(--color-black);
+      font-family: var(--font-museoMono);
+    }
+  }
+
+  &__description {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 20px;
+
+    & .title {
+      align-self: center;
+      color: var(--color-text);
+      font-family: var(--font-museoBold);
+      font-size: 30px;
+    }
+
+    & .attributes {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 500px;
+      margin-top: 30px;
+
+      .producer,
+      .color,
+      .origin {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 0;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eee;
+      }
+
+      dt:first-child {
+        font-family: var(--font-museoMono);
+        color: #674b08;
+      }
+
+      dd:last-child {
+        font-family: var(--font-museoMono);
+        color: var(--color-black);
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .originDescription {
+      height: 52px;
+      overflow: hidden;
+      transition: height 0.2s ease;
+      interpolate-size: allow-keywords;
+
+      &.open {
+        height: auto;
+      }
+
+      p {
+        display: block;
+        margin-top: 10px;
+        color: #3b2a00;
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.75;
+        letter-spacing: 0.01em;
+        border-radius: 8px;
+        overflow-wrap: anywhere;
+        font-family: var(--font-museoSans);
+      }
+    }
+
+    .readMore {
+      display: block;
+      margin-top: 8px;
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--color-brown);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .photoDisclaimer {
+      margin-top: 20px;
+      padding: 12px 14px;
+      font-family: var(--font-museoSans);
+      color: #4a3500;
+      font-size: 0.75rem;
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      border-left: 3px solid #e90404;
+      border-radius: 6px;
+      opacity: 0.95;
+    }
+  }
+}
+
+@media (width <= 992px) {
+  .detailsContent {
+    &__gallery {
+      span {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+@media (width >= 321px) and (width <= 500px) {
+  .detailsContent {
+    & .attributes {
+      .producer,
+      .color,
+      .origin {
+        grid-template-columns: 1fr;
+      }
+
+      dt {
+        text-align: center;
+      }
+    }
+  }
+}

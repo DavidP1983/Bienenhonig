@@ -1,10 +1,8 @@
+import { Link, usePathname } from '@/i18n/navigation';
 import logo from '@/shared/assets/img/logo/logo.png';
 import { navigation } from '@/shared/config/navigation';
 import * as motion from 'motion/react-client';
-import { useLocale } from 'next-intl';
 import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { navVariants } from '../model/animation';
 import { MenuItem } from './MenuItem';
 
@@ -12,7 +10,6 @@ import styles from './NavBarMobile.module.scss';
 
 export const Navigation = ({ toggle }: { toggle: () => void }) => {
   const pathname = usePathname();
-  const locale = useLocale();
 
   return (
     <>
@@ -20,11 +17,7 @@ export const Navigation = ({ toggle }: { toggle: () => void }) => {
         className={styles.list}
         variants={navVariants}>
         {navigation.map((item) => {
-          const localizedPath = `/${locale}${item.path}`;
-          const normalizedPath =
-            localizedPath.replace(/\/$/, '') || `/${locale}`;
-
-          const isActive = pathname === normalizedPath;
+          const isActive = pathname === item.path;
 
           return (
             <MenuItem

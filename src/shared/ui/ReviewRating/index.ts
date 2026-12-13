@@ -1,1 +1,0 @@
-export { ReviewRating } from './ReviewRating';

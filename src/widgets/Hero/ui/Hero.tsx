@@ -12,25 +12,30 @@ export const Hero = () => {
   const words = t.raw('words') as string[];
   const myRef = useRef<HTMLUListElement>(null);
 
-  const subtitle = locale === 'en' && `${t('subtitle')}`;
+  const subtitle = locale === 'en' ? `${t('subtitle')}` : '';
 
-  useGSAP(() => {
-    if (myRef?.current) {
-      const elem = myRef?.current.querySelectorAll(`.${styles.words} li`);
-      textAnimation(elem);
-    }
-  });
+  useGSAP(
+    () => {
+      if (myRef.current) {
+        const elem = myRef.current.querySelectorAll(`.${styles.words} li`);
+        const tl = textAnimation(elem);
+
+        myRef.current.classList.add(styles.isReady);
+
+        return () => tl.kill();
+      }
+    },
+    { scope: myRef }
+  );
 
   return (
     <div className={styles.hero}>
       <h1
         className={`title ${styles.heroTitle}`}
-        id="home-page">
+        id="home-page-title">
         {t('title')}{' '}
       </h1>
-      <h1
-        className={`title ${styles.subtitle}`}
-        id="home-page">
+      <div className={`title ${styles.subtitle}`}>
         {subtitle}
         <ul
           className={styles.words}
@@ -39,7 +44,7 @@ export const Hero = () => {
             <li key={word}>{word}</li>
           ))}
         </ul>
-      </h1>
+      </div>
     </div>
   );
 };

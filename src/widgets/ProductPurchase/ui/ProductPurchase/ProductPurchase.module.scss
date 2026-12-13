@@ -1,0 +1,227 @@
+@use './media/productPurchase' as ProductPurchaseMedia;
+@use '@/shared/styles/mixins' as *;
+
+.productPurchase {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-self: start;
+
+  @include product-details-wrapper;
+
+  &__title {
+    align-self: flex-start;
+    font-size: 30px;
+    color: var(--color-heading-product);
+  }
+
+  &__select {
+    font-family: var(--font-museoMono);
+    color: var(--color-muted);
+  }
+
+  &__btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    .size {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 44px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: var(--color-background);
+      font-family: var(--font-museoMono);
+      color: var(--color-size-product);
+      font-size: 15px;
+      cursor: pointer;
+
+      &:disabled {
+        background-color: #f8fafc;
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .stock {
+        font-family: var(--font-museoMono);
+        font-size: 13px;
+
+        &.inStock {
+          color: var(--status-in-stock-product);
+        }
+
+        &.outStock {
+          color: var(--status-out-of-stock-product);
+        }
+      }
+    }
+
+    & .active {
+      background-color: #dcebdd;
+      border: 1px solid #166534;
+    }
+
+    & .desc {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+
+      & .price {
+        width: 100%;
+        margin-top: 5px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+
+        .priceDiscount,
+        .originalPrice,
+        .quantityDiscount {
+          font-size: 17px;
+          color: var(--color-discount-product);
+          font-family: var(--font-museoSans);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .originalPrice {
+          color: var(--color-price-product);
+        }
+
+        .quantityDiscount {
+          font-size: 14px;
+          font-family: var(--font-museoSans);
+        }
+
+        .discountDesc {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 15px;
+          color: #665050c4;
+
+          del {
+            font-size: 17px;
+            color: var(--color-price-product);
+            font-family: var(--font-museoSans);
+          }
+
+          span {
+            display: block;
+            background-color: var(--color-discount-product);
+            padding: 2px 7px;
+            border-radius: 12px;
+            color: var(--color-text);
+            font-family: var(--font-museoSans);
+            font-size: 13px;
+          }
+        }
+      }
+    }
+  }
+
+  &__quantityControls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    & .label {
+      font-family: var(--font-museoMono);
+      color: var(--color-black);
+    }
+
+    & .control {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    & .max,
+    .min {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 50%;
+      background-color: var(--color-background);
+      color: var(--color-black);
+      font-family: var(--font-museoMono);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover:not(:disabled) {
+          background-color: #f1f5f9;
+          border-color: #cbd5e1;
+          color: #0f172a;
+        }
+      }
+
+      &:active:not(:disabled) {
+        transform: scale(0.94);
+      }
+
+      &:disabled {
+        background-color: #f8fafc;
+        border-color: #e2e8f0;
+        color: #cbd5e1;
+        cursor: not-allowed;
+      }
+    }
+
+    & .counter {
+      width: 36px;
+      padding: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 18px;
+      color: var(--color-black);
+      font-family: var(--font-museoMono);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  & .divider {
+    width: 100%;
+    color: var(--color-black);
+    border: 1px solid var(--color-black);
+    opacity: 0.2;
+  }
+
+  & .notice {
+    color: var(--color-heading-product);
+    font-family: var(--font-museoMono);
+    font-size: 17px;
+  }
+
+  & .addToCart {
+    @include primary-button;
+
+    svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+  }
+}
+
+@include ProductPurchaseMedia.product-purchase-query;

@@ -1,1 +1,0 @@
-export { ProductPagination } from './ProductPagination';

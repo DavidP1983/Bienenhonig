@@ -1,1 +1,0 @@
-export { WishlistDrawer } from './WishlistDrawer';

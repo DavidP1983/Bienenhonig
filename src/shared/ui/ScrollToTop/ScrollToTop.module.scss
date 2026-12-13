@@ -4,14 +4,18 @@
   bottom: 40px;
   right: 40px;
   z-index: 2;
+  background: none;
+  border: none;
+  corner-shape: squircle;
   transition: opacity 0.3s;
+  cursor: pointer;
 
   img {
     color: transparent;
     width: 100%;
     background: #ffff;
-    border-radius: 100%;
     border: 1px dotted #ffff;
+    border-radius: 100%;
   }
 
   &.show {

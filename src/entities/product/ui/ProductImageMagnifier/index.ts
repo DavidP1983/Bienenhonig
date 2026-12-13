@@ -1,0 +1,1 @@
+export { ProductImageMagnifier } from './ProductImageMagnifier';

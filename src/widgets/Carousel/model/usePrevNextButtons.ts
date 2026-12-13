@@ -1,6 +1,6 @@
 import { EmblaCarouselType } from 'embla-carousel';
 import { useCallback, useEffect, useState } from 'react';
-import { UsePrevNextButtonsType } from './types';
+import type { UsePrevNextButtonsType } from './types';
 
 export const usePrevNextButtons = (
   emblaApi: EmblaCarouselType | undefined,

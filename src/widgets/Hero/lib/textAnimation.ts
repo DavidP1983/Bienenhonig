@@ -11,4 +11,5 @@ export const textAnimation = (elem: NodeListOf<Element>) => {
     { y: '-100%', stagger: stagger },
     stagger
   );
+  return tl;
 };

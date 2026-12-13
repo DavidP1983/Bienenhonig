@@ -1,7 +1,7 @@
 import { routing } from '@/i18n/routing';
 import { QueryProvider } from '@/shared/providers/QueryProvider';
-import { Footer } from '@/widgets/Footer/ui';
-import { Header } from '@/widgets/Header/ui';
+import { Footer } from '@/widgets/Footer';
+import { Header } from '@/widgets/Header';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';

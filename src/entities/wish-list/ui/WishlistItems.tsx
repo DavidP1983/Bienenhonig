@@ -1,4 +1,5 @@
-import { ProductImage } from '@/shared/ui/ProductImage/ProductImage';
+import { getProductUrl } from '@/shared/lib';
+import { ProductImage } from '@/shared/ui';
 import Link from 'next/link';
 import type { Wishlist } from '../model/types';
 
@@ -18,7 +19,6 @@ export const WishlistItems = ({
   return (
     <div className={styles.wishlistItems}>
       {products.map((product) => {
-        const productUrl = `/products/${product._id}`;
         const firstVariant = product.variants?.[0].price;
         const productImage = product.images?.[0];
 
@@ -27,7 +27,7 @@ export const WishlistItems = ({
             key={product._id}
             className={styles.wishlistItem}>
             <Link
-              href={productUrl}
+              href={getProductUrl(product._id)}
               className={styles.productLink}
               onClick={onClose}>
               <div className={styles.productImage}>

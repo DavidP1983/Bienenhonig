@@ -1,5 +1,5 @@
-import { Form, Input } from 'antd';
-import { CheckoutFieldConfig } from '../config/checkoutForm.config';
+import { Form, Input } from '@/shared/utils/antdComponents';
+import type { CheckoutFieldConfig } from '../config/checkoutForm.config';
 
 export const RenderField = ({ field }: { field: CheckoutFieldConfig }) => (
   <Form.Item

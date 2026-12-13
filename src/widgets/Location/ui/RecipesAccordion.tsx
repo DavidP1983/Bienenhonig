@@ -13,7 +13,10 @@ export const RecipesAccordion = ({ items }: AccordionProps) => {
   return (
     <section className={styles.accordion}>
       <h2 className="subtitle">{t('title')}</h2>
-      <Accordion items={items} />
+      <Accordion
+        items={items}
+        defaultActiveKey={['1']}
+      />
     </section>
   );
 };

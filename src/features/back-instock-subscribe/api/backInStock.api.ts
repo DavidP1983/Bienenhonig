@@ -1,5 +1,5 @@
 import { api } from '@/shared/api/client';
-import type { TBackInStock, TBackInStockResponse } from '../model/types';
+import type { TBackInStock, TBackInStockResponse } from '../model/types/types';
 
 export const backInStockApi = {
   placeSubmission: (payload: TBackInStock) =>

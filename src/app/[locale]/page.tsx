@@ -1,4 +1,4 @@
-import { HomePage } from '@/pages_fsd/home/ui';
+import { HomePage } from '@/pages_fsd';
 import { serializeJsonLd } from '@/shared/lib';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';

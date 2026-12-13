@@ -1,6 +1,6 @@
 import placeholderImage from '@/shared/assets/img/placeholder/placeholder-image.jpg';
 import { getImageUrl } from '@/shared/lib/getImageUrl';
-import { CloudinaryImage } from '@/shared/types/types';
+import type { CloudinaryImage } from '@/shared/types/types';
 import Image from 'next/image';
 
 type ProductImageProps = Omit<React.ComponentProps<typeof Image>, 'src'> & {
@@ -23,6 +23,7 @@ export const ProductImage = ({
         width={width}
         height={props.height}
         {...props}
+        quality={props.quality ?? 60}
       />
     );
   }
@@ -30,10 +31,11 @@ export const ProductImage = ({
   return (
     <Image
       className={className}
-      src={getImageUrl(image, Number(width))}
+      src={getImageUrl(image)}
       alt={alt ?? image.alt ?? ''}
       width={width}
       {...props}
+      quality={props.quality ?? 60}
     />
   );
 };

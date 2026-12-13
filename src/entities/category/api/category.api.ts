@@ -1,5 +1,5 @@
 import { api } from '@/shared/api/client';
-import { Category } from '../model/type';
+import { Category } from '../model/types/types';
 
 export const categoryApi = {
   getCategories: (signal?: AbortSignal) =>

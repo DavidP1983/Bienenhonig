@@ -1,0 +1,132 @@
+@use '@/shared/styles/mixins/index' as *;
+
+.productSection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-rows: minmax(200px, auto);
+  grid-auto-rows: minmax(200px, auto);
+  gap: 20px;
+  margin-top: 15px;
+  align-items: start;
+
+  /* Показ карточек в ProductContent */
+  & .grid {
+    @include container(grid);
+
+    & .card {
+      width: min(100%, 360px);
+    }
+  }
+
+  & .list {
+    @include container(flex);
+
+    flex-direction: column;
+    gap: 16px;
+
+    .card {
+      width: 100%;
+    }
+  }
+}
+
+.recommendationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10px;
+
+  h2 {
+    color: var(--color-text);
+    font-family: var(--font-museoMono);
+  }
+
+  .btn {
+    font-size: 16px;
+    font-family: var(--font-museoSans);
+    color: #676464;
+    text-decoration: none;
+    transition: color 0.25s ease;
+
+    &:hover {
+      color: #333 !important;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .matches {
+    background-color: #aae2b8;
+    color: #006e0c;
+    font-family: var(--font-museoMono);
+    width: fit-content;
+    padding: 8px 15px;
+    border-radius: var(--radius-lg);
+    font-size: 12px;
+  }
+}
+
+.searchInput {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+  margin-top: 20px;
+}
+
+.emptyData {
+  margin-top: 30px;
+
+  .subtitle,
+  .desc {
+    color: var(--color-muted-product);
+  }
+
+  .desc {
+    margin: 12px 0 0;
+    font-size: clamp(16px, 1.5vw, 18px);
+    font-family: var(--font-museoSans);
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+  }
+}
+
+.spinner {
+  @include product-details-wrapper;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 420px;
+}
+
+.pagination {
+  margin-top: 50px;
+  position: sticky;
+}
+
+@media (768px <= width <= 992px) {
+  .productSection {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width <= 576px) {
+  .productSection {
+    & .list {
+      @include container(flex);
+
+      flex-direction: column;
+      gap: 16px;
+
+      .card {
+        width: 100%;
+      }
+    }
+  }
+
+  .recommendationHeader {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

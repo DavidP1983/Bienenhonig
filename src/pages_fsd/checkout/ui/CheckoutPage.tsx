@@ -1,10 +1,12 @@
 'use client';
-import { useCartOrder } from '@/entities/cart';
-import type { ICartOrder } from '@/entities/cart/model/types';
-import { useDelivery } from '@/entities/delivery/model/useDelivery';
+import {
+  OrderItem,
+  OrderSummary,
+  useCartOrderStore,
+  type TCartOrder,
+} from '@/entities/cart';
 import { CheckoutForm } from '@/features/checkout';
-import { calculateOrderSummary } from '@/shared/lib';
-import { OrderSummary, PurchaseItem } from '@/shared/ui';
+import { LazyMotion, domAnimation } from 'motion/react';
 import { useTranslations } from 'next-intl';
 
 import styles from './CheckoutPage.module.scss';
@@ -12,18 +14,10 @@ import styles from './CheckoutPage.module.scss';
 export const CheckoutPage = () => {
   const t = useTranslations('CheckoutPage');
 
-  const { data, isPending, isError, refetch } = useDelivery();
+  const cartOrder = useCartOrderStore((state) => state.cartOrder);
+  const hasHydrated = useCartOrderStore((state) => state.hasHydrated);
 
-  const cartOrder = useCartOrder((state) => state.cartOrder);
-  const hasHydrated = useCartOrder((state) => state.hasHydrated);
-
-  const deliveryPrice = data?.deliveryPrice;
-  const { productsTotal, deliveryTotal, grandTotal } = calculateOrderSummary({
-    cartOrder,
-    deliveryPrice,
-  });
-
-  const renderSummary = (cartOrder: ICartOrder[]) => {
+  const renderSummary = (cartOrder: TCartOrder[]) => {
     if (!hasHydrated) {
       return <p className={styles.loading}>{t('loading')}</p>;
     }
@@ -31,23 +25,35 @@ export const CheckoutPage = () => {
     if (cartOrder.length === 0) {
       return <div className={styles.emptyData}>{t('submitted')}</div>;
     }
+
     return (
-      <>
+      <LazyMotion features={domAnimation}>
         <ul className={styles.order}>
-          {cartOrder &&
-            cartOrder.map((item) => (
-              <PurchaseItem
-                key={item.id}
-                item={item}
-                confirmRemove={false}
+          {cartOrder.map((item) => (
+            <OrderItem.Root key={item.id}>
+              <OrderItem.Description>
+                <OrderItem.ProductInfo product={item} />
+                <OrderItem.Details
+                  size={item.size}
+                  quantity={item.quantity}
+                  unitPrice={item.variant.price}
+                />
+                <OrderItem.Discount
+                  discountDesc={item.discountDesc}
+                  minQuantity={item.variant.quantityDiscount?.minQuantity}
+                />
+              </OrderItem.Description>
+              <OrderItem.Price
+                totalPrice={item.totalPrice}
+                quantityPrice={item.quantityPrice}
+                hasDiscount={item.discountDesc.hasDiscount}
               />
-            ))}
+            </OrderItem.Root>
+          ))}
         </ul>
-      </>
+      </LazyMotion>
     );
   };
-
-  const summary = renderSummary(cartOrder);
 
   return (
     <section
@@ -72,18 +78,8 @@ export const CheckoutPage = () => {
               {t('orderSummary')}
             </h2>
             <div className={styles.items}>
-              {summary}
-              {cartOrder.length > 0 && (
-                <OrderSummary
-                  isPending={isPending}
-                  isError={isError}
-                  onRetry={() => refetch()}
-                  deliveryPrice={deliveryPrice}
-                  deliveryTotal={deliveryTotal}
-                  productsTotal={productsTotal}
-                  grandTotal={grandTotal}
-                />
-              )}
+              {renderSummary(cartOrder)}
+              {cartOrder.length > 0 && <OrderSummary cartOrder={cartOrder} />}
             </div>
           </div>
         </div>

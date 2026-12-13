@@ -1,5 +1,5 @@
 import { api } from '@/shared/api/client';
-import { Product } from '../model/types';
+import type { Product } from '../model/types';
 
 export const productApi = {
   getProducts: (signal?: AbortSignal) =>

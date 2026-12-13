@@ -1,7 +1,5 @@
-import { productService } from '@/entities/product/model/product.service';
-import { productKeys } from '@/entities/product/model/queryKeys';
-import { Product } from '@/entities/product/model/types';
-import { ProductDetailsPage } from '@/pages_fsd/product-details/ui';
+import { productKeys, productService, type Product } from '@/entities/product';
+import { ProductDetailsPage } from '@/pages_fsd';
 import { ApiError } from '@/shared/errors/ApiError';
 import { serializeJsonLd } from '@/shared/lib';
 import { ErrorState } from '@/shared/ui';
@@ -36,7 +34,7 @@ export const generateMetadata = async ({
   try {
     const data = await productService.getProductById(id);
 
-    const { publicId, format, alt } = data.images?.[0];
+    const { publicId, format, alt } = data.images?.[0] ?? {};
     const title = t('title', { title: data.title });
     const description = t('description', { title: data.title });
     const productUrl = `https://bienenhonig.vercel.app/${locale}/products/${id}`;

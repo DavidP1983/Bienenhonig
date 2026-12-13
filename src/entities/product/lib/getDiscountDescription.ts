@@ -9,19 +9,19 @@ export const getDiscountDescription = (
     return {
       discount: variant.discountPercent,
       discountType: 'regular',
-      isActive: true,
+      hasDiscount: true,
     };
   }
 
   /* Скидка за количество */
   if (variant.quantityDiscount) {
     const { minQuantity, discountPercent } = variant.quantityDiscount;
-    const isActive = quantity >= minQuantity;
+    const hasDiscount = quantity >= minQuantity;
 
     return {
       discount: discountPercent,
       discountType: 'quantity',
-      isActive: isActive,
+      hasDiscount,
     };
   }
 
@@ -29,6 +29,6 @@ export const getDiscountDescription = (
   return {
     discount: 0,
     discountType: null,
-    isActive: false,
+    hasDiscount: false,
   };
 };

@@ -1,2 +1,3 @@
-export { useWishlistProducts } from './model/index';
-export { useWishlistStore } from './model/wishList.store';
+export { useWishlistProducts } from './model/queries/useWishlistProducts';
+export { useWishlistStore } from './model/store/wishList.store';
+export { WishlistItems } from './ui/WishlistItems';

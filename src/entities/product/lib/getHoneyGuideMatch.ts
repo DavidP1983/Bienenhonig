@@ -1,4 +1,4 @@
-import { HoneyGuideAttributes, Product } from '../model/types';
+import type { HoneyGuideAttributes, Product } from '../model/types';
 
 export interface HoneyGuideMatch {
   flavorMatch: boolean;

@@ -3,9 +3,9 @@ import { useRouter } from '@/i18n/navigation';
 import sadBee from '@/shared/assets/img/error/sadBee.png';
 import { errorsHandler } from '@/shared/errors/errorsHandler';
 import { isErrorTranslationKey } from '@/shared/errors/isErrorTranslationKey';
+import { Button } from '@/shared/utils/antdComponents';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { Button } from '../Button';
 
 import styles from './ErrorState.module.scss';
 

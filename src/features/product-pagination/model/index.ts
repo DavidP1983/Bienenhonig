@@ -1,1 +1,0 @@
-export { useProductPagination } from './useProductPagination';

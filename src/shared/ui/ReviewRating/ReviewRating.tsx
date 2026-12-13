@@ -1,4 +1,4 @@
-import { Rate } from 'antd';
+import { Rate } from '@/shared/utils/antdComponents';
 
 import styles from './ReviewRating.module.scss';
 

@@ -1,10 +1,6 @@
-import { Alert } from 'antd';
+import { Alert } from '@/shared/utils/antdComponents';
 
-type StatusMessageProps = {
-  type: 'success' | 'error' | 'info' | 'warning';
-  message: string;
-  description?: string;
-};
+type StatusMessageProps = React.ComponentProps<typeof Alert>;
 
 export const StatusMessage = ({
   message,

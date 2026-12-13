@@ -1,7 +1,6 @@
 'use client';
-
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { Select } from 'antd';
+import { Select } from '@/shared/utils/antdComponents';
 import { useLocale } from 'next-intl';
 
 export const LanguageSwitcher = () => {

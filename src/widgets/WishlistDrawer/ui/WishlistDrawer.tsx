@@ -1,9 +1,13 @@
-import { useWishlistProducts, useWishlistStore } from '@/entities/wish-list';
-import { WishlistItems } from '@/entities/wish-list/ui/WishlistItems';
-import { WishlistButton } from '@/features/toggle-wishlist/ui';
+import {
+  WishlistItems,
+  useWishlistProducts,
+  useWishlistStore,
+} from '@/entities/wish-list';
+import { WishlistButton } from '@/features/toggle-wishlist';
 import sadBee from '@/shared/assets/img/error/sadBee.png';
 import { getApiErrorCode } from '@/shared/errors';
-import { Button, ErrorState, ReusableDrawer, SkeletonJSX } from '@/shared/ui';
+import { ErrorState, ReusableDrawer, SkeletonJSX } from '@/shared/ui';
+import { Button } from '@/shared/utils/antdComponents';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useShallow } from 'zustand/react/shallow';
@@ -32,35 +36,25 @@ export const WishlistDrawer = ({ open, onClose }: WishlistDrawerProps) => {
     isError,
     error,
     refetch,
-  } = useWishlistProducts(productsIds);
+  } = useWishlistProducts(productsIds, open);
+
+  const isEmpty = productsIds.length === 0 || products.length === 0;
+  const isClearDisabled = !hasHydrated || isPending || isError || isEmpty;
+
+  const renderEmptyState = () => (
+    <div className={styles.notfound}>
+      {t('wishlistEmpty')}
+      <Image
+        src={sadBee}
+        alt="sadBee"
+        width={200}
+        height={200}
+      />
+    </div>
+  );
 
   const renderWishlistContent = () => {
-    if (!hasHydrated) {
-      return (
-        <SkeletonJSX
-          length={3}
-          title="60%"
-          rows={1}
-          width="90%"
-        />
-      );
-    }
-
-    if (productsIds.length === 0) {
-      return (
-        <div className={styles.notfound}>
-          {t('wishlistEmpty')}
-          <Image
-            src={sadBee}
-            alt="sadBee"
-            width={200}
-            height={200}
-          />
-        </div>
-      );
-    }
-
-    if (isPending) {
+    if (!hasHydrated || (productsIds.length > 0 && isPending)) {
       return (
         <SkeletonJSX
           length={3}
@@ -83,18 +77,8 @@ export const WishlistDrawer = ({ open, onClose }: WishlistDrawerProps) => {
       );
     }
 
-    if (!products.length) {
-      return (
-        <div className={styles.notfound}>
-          {t('wishlistEmpty')}
-          <Image
-            src={sadBee}
-            alt="sadBee"
-            width={200}
-            height={200}
-          />
-        </div>
-      );
+    if (isEmpty) {
+      return renderEmptyState();
     }
 
     return (
@@ -120,7 +104,7 @@ export const WishlistDrawer = ({ open, onClose }: WishlistDrawerProps) => {
       open={open}
       onClose={onClose}
       placement="right"
-      styles={{
+      classNames={{
         wrapper: `${styles.drawerContent}`,
         mask: `${styles.drawerMask}`,
         header: `${styles.drawerTitle}`,
@@ -133,7 +117,7 @@ export const WishlistDrawer = ({ open, onClose }: WishlistDrawerProps) => {
           type="primary"
           htmlType="button"
           onClick={clearWishlist}
-          disabled={!products.length}
+          disabled={isClearDisabled}
           className={styles.btn}>
           {t('clear')}
         </Button>

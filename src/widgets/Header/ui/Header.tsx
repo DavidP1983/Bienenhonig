@@ -1,11 +1,11 @@
 'use client';
-import { Cart } from '@/features/checkout/ui/Cart';
-import { Wishlist } from '@/features/toggle-wishlist/ui/WishList';
-import { headerAnimation } from '@/widgets/Header/lib/headerAnimation';
-import { NavBarMobile } from '@/widgets/NavBarMobile/ui';
+import { Cart } from '@/widgets/Cart';
+import { NavBarMobile } from '@/widgets/NavBarMobile';
+import { Wishlist } from '@/widgets/Wishlist';
 import { useGSAP } from '@gsap/react';
 import Link from 'next/link';
 import { useRef } from 'react';
+import { headerAnimation } from '../lib/headerAnimation';
 import { Navbar } from './NavBar';
 
 import styles from './Header.module.scss';
@@ -14,7 +14,7 @@ export const Header = () => {
   const myRef = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    const element = myRef?.current;
+    const element = myRef.current;
     if (!element) return;
     return headerAnimation(element);
   });

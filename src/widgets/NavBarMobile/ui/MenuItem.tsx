@@ -1,5 +1,5 @@
 import type { NavigationType } from '@/shared/config/types';
-import { NavBarItem } from '@/shared/ui/NavBarItem';
+import { NavBarItem } from '@/shared/ui';
 import * as motion from 'motion/react-client';
 import { useTranslations } from 'next-intl';
 import { itemVariants } from '../model/animation';
@@ -19,7 +19,6 @@ export const MenuItem = ({
 
   return (
     <motion.li
-      onClick={toggle}
       className={`${styles.listItem} ${isActive ? styles.active : ''}`}
       variants={itemVariants}
       whileHover={{ scale: 1.1 }}
@@ -39,8 +38,10 @@ export const MenuItem = ({
       </svg>
       <NavBarItem
         {...item}
+        onClick={toggle}
         title={t(item.translationKey)}
         isActive={isActive}
+        className={styles.navLink}
       />
     </motion.li>
   );

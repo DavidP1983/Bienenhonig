@@ -1,4 +1,4 @@
-import { ProductImage } from '@/shared/ui/ProductImage/ProductImage';
+import { ProductImage } from '@/shared/ui';
 import * as motion from 'motion/react-client';
 import { useTranslations } from 'next-intl';
 import { aboutContent } from '../config/aboutContent';
@@ -21,6 +21,8 @@ export const About = () => {
             alt={aboutContent.author.image?.alt ?? ''}
             width={400}
             height={400}
+            quality={50}
+            sizes="400px"
             priority
           />
         </div>
@@ -43,6 +45,8 @@ export const About = () => {
             alt={aboutContent.products.image?.alt ?? ''}
             width={400}
             height={400}
+            quality={50}
+            sizes="400px"
             priority
           />
         </div>

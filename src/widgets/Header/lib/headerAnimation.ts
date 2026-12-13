@@ -1,9 +1,9 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-export const headerAnimation = (elem: HTMLHeadElement) => {
-  gsap.registerPlugin(ScrollTrigger); // регистрация плагина ScrollTrigger
+gsap.registerPlugin(ScrollTrigger); // регистрация плагина ScrollTrigger
 
+export const headerAnimation = (elem: HTMLElement) => {
   const showAnim = gsap
     .from(elem, {
       yPercent: -100,
@@ -21,8 +21,6 @@ export const headerAnimation = (elem: HTMLHeadElement) => {
       self.direction === -1 ? showAnim.play() : showAnim.reverse();
     },
   });
-
-  ScrollTrigger.refresh();
 
   return () => {
     trigger.kill();

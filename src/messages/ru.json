@@ -316,11 +316,15 @@
     "quantityDiscount": "{discount}% от {minQuantity} ед.",
     "selectSizeAndQnt": "Выберите размер и количество",
     "quantity": "Количество",
+    "decreaseQuantity": "Уменьшить количество",
+    "increaseQuantity": "Увеличить количество",
     "selectedVariants": "Выбранные варианты",
+    "productsAddedToCart": "Продукт добавлен в корзину",
     "addToCart": "Добавить в корзину",
     "relatedProductTitle": "Вам также может понравиться",
     "relatedProductPrice": "От",
-    "insufficientStock": "Недостаточно товара на складе для выбранного количества."
+    "insufficientStock": "Недостаточно товара на складе для выбранного количества.",
+    "total": "Итого"
   },
   "BackInStock": {
     "fields": {
@@ -336,7 +340,7 @@
     "success": "Вы успешно подписались!",
     "error": "Что-то пошло не так. Пожалуйста, попробуйте ещё раз."
   },
-  "PurchaseItem": {
+  "OrderItem": {
     "quantityDiscount": "{discount}% от {minQuantity} ед.",
     "discount": "Скидка {discount}%",
     "seller": "Продавец",

@@ -1,4 +1,4 @@
-import { Skeleton } from 'antd';
+import { Skeleton } from '@/shared/utils/antdComponents';
 
 import styles from './Skeleton.module.scss';
 

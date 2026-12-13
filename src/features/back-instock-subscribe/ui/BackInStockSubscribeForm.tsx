@@ -1,9 +1,9 @@
 'use client';
-import { SyncOutlined } from '@ant-design/icons';
-import { Button, Form, Input } from 'antd';
+import { Button, Form, Input } from '@/shared/utils/antdComponents';
+import SyncOutlined from '@ant-design/icons/SyncOutlined';
 import { useTranslations } from 'next-intl';
-import type { TBackInStock } from '../model/types';
-import { useBackInStock } from '../model/useBackInStock';
+import { useBackInStock } from '../model/queries/useBackInStock';
+import type { TBackInStock } from '../model/types/types';
 
 import styles from './BackInStockSubscribeForm.module.scss';
 
@@ -23,8 +23,11 @@ export const BackInStockSubscribeForm = ({
       productId: productId,
       email: values.email.trim(),
     };
-    mutate(payload);
-    form.resetFields();
+    mutate(payload, {
+      onSuccess: () => {
+        form.resetFields();
+      },
+    });
   };
 
   return (

@@ -1,0 +1,83 @@
+'use client';
+import { TbZoomScan } from '@/shared/assets/icons';
+import { getImageUrl } from '@/shared/lib/getImageUrl';
+import { useTranslations } from 'next-intl';
+import { useEffect, useRef, useState } from 'react';
+import type { Product } from '../../model/types';
+import { ProductImageMagnifier } from '../ProductImageMagnifier';
+import { SellerContacts } from '../SellerContacts';
+
+import styles from './ProductDetailsContent.module.scss';
+
+type ProductDetailsProps = {
+  data: Product;
+};
+
+export const ProductDetailsContent = ({ data }: ProductDetailsProps) => {
+  const t = useTranslations('ProductDetailsContent');
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [readMoreButton, setReadMoreButton] = useState(true);
+  const contentRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (contentRef.current) {
+      const { scrollHeight, clientHeight } = contentRef.current;
+      setReadMoreButton(scrollHeight !== clientHeight);
+    }
+  }, [data.description.text]);
+
+  const images = data.images?.length
+    ? getImageUrl(data.images?.[0])
+    : '/placeholder-image.jpg';
+
+  return (
+    <div className={styles.detailsContent}>
+      <div className={styles.detailsContent__gallery}>
+        <ProductImageMagnifier imageSrc={images} />
+        <span>
+          <TbZoomScan />
+          {t('zoom')}
+        </span>
+      </div>
+
+      <div className={styles.detailsContent__description}>
+        <h2 className={styles.title}>{t('title')}</h2>
+
+        <dl className={styles.attributes}>
+          <div className={styles.producer}>
+            <dt>{t('producer')}</dt>
+            <dd>{data.description.producer}</dd>
+          </div>
+
+          <div className={styles.color}>
+            <dt>{t('color')}</dt>
+            <dd>{data.description.color}</dd>
+          </div>
+
+          <div className={styles.origin}>
+            <dt>{t('origin')}</dt>
+            <dd>{data.description.origin}</dd>
+          </div>
+        </dl>
+
+        <div
+          ref={contentRef}
+          className={`${styles.originDescription} ${isOpen ? styles.open : ''}`}>
+          <p>{data.description.text}</p>
+        </div>
+
+        {readMoreButton && (
+          <button
+            type="button"
+            className={styles.readMore}
+            onClick={() => setIsOpen((prev) => !prev)}>
+            {isOpen ? `${t('readLess')}` : `${t('readMore')}`}
+          </button>
+        )}
+        <p className={styles.photoDisclaimer}>{t('disclaimer')}</p>
+      </div>
+      <SellerContacts contacts={data.contacts} />
+    </div>
+  );
+};

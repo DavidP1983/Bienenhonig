@@ -1,1 +1,0 @@
-export { SkeletonJSX } from './SkeletonJSX';

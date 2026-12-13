@@ -8,9 +8,9 @@ import { Navigation } from './Navigation';
 
 import styles from './NavBarMobile.module.scss';
 
-export function NavBarMobile() {
+export const NavBarMobile = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
   const { height } = useDimensions(containerRef);
 
   useEffect(() => {
@@ -55,4 +55,4 @@ export function NavBarMobile() {
       </div>
     </div>
   );
-}
+};

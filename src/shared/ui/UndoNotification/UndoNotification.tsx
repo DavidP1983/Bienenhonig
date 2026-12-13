@@ -1,5 +1,5 @@
 'use client';
-import { Button, Flex, Progress } from 'antd';
+import { Button, Flex, Progress } from '@/shared/utils/antdComponents';
 import { memo, useEffect, useState } from 'react';
 
 import styles from './UndoNotification.module.scss';

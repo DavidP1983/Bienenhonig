@@ -1,5 +1,4 @@
-import { Button } from '@/shared/ui';
-import { Form, Input } from 'antd';
+import { Button, Form, Input } from '@/shared/utils/antdComponents';
 import { useTranslations } from 'next-intl';
 
 import styles from './BlogSubscription.module.scss';
@@ -31,7 +30,7 @@ export const BlogSubscription = () => {
         />
         <Button
           type="primary"
-          disabled={true}
+          disabled
           htmlType="button"
           className={styles.subscribe}>
           {t('subscribe')}

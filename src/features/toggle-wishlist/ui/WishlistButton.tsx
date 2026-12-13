@@ -1,7 +1,6 @@
 import { useWishlistStore } from '@/entities/wish-list';
 import { IoIosHeartEmpty, IoMdHeart } from '@/shared/assets/icons';
-import { Button } from '@/shared/ui';
-import { message } from 'antd';
+import { Button, message } from '@/shared/utils/antdComponents';
 import { useTranslations } from 'next-intl';
 import { useShallow } from 'zustand/react/shallow';
 

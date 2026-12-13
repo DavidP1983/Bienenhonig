@@ -1,6 +1,6 @@
 'use client';
 import type { CloudinaryImage } from '@/shared/types/types';
-import { ProductImage } from '@/shared/ui/ProductImage/ProductImage';
+import { ProductImage } from '@/shared/ui';
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -9,6 +9,8 @@ import { useRef } from 'react';
 import { Video } from './Video';
 
 import styles from './Location.module.scss';
+
+gsap.registerPlugin(ScrollTrigger);
 
 type LocationGalleryProps = {
   galleryImage: CloudinaryImage[];
@@ -19,8 +21,7 @@ export const LocationGallery = ({ galleryImage }: LocationGalleryProps) => {
 
   const updatedGallery = galleryImage.slice(1);
 
-  const container = useRef(null);
-  gsap.registerPlugin(ScrollTrigger);
+  const container = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {

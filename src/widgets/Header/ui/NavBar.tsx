@@ -1,15 +1,14 @@
 'use client';
+import { usePathname } from '@/i18n/navigation';
 import { navigation } from '@/shared/config/navigation';
 import { NavBarItem } from '@/shared/ui';
-import { useLocale, useTranslations } from 'next-intl';
-import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 import styles from './Header.module.scss';
 
 export const Navbar = () => {
   const t = useTranslations('Navbar');
   const pathname = usePathname();
-  const locale = useLocale();
 
   return (
     <nav
@@ -30,10 +29,7 @@ export const Navbar = () => {
       </svg>
       <ul className={styles.navList}>
         {navigation.map((item) => {
-          const localizedPath = `/${locale}${item.path}`;
-          const normalizedPath =
-            localizedPath.replace(/\/$/, '') || `/${locale}`;
-          const isActive = pathname === normalizedPath;
+          const isActive = pathname === item.path;
           return (
             <li
               className={isActive ? styles.active : styles.links}

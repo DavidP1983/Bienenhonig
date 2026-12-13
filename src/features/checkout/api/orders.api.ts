@@ -1,5 +1,8 @@
 import { api } from '@/shared/api/client';
-import type { CreateOrderPayload, CreateOrderResponse } from '../model/types';
+import type {
+  CreateOrderPayload,
+  CreateOrderResponse,
+} from '../model/types/types';
 
 export const ordersApi = {
   placeOrder: (payload: CreateOrderPayload, idempotencyKey: string) =>

@@ -1,3 +1,3 @@
-export { calculateOrderSummary } from './calculate.order.summary';
+export { getProductUrl } from './getProductUrl';
 export { isNewProduct } from './isNewProduct';
 export { serializeJsonLd } from './serializeJsonLd';

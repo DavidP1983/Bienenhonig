@@ -1,4 +1,4 @@
-import { CheckoutPage } from '@/pages_fsd/checkout/ui';
+import { CheckoutPage } from '@/pages_fsd';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
@@ -11,11 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const Checkout = () => {
-  return (
-    <>
-      <CheckoutPage />
-    </>
-  );
+  return <CheckoutPage />;
 };
 
 export default Checkout;

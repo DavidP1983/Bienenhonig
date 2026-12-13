@@ -1,6 +1,5 @@
-import { productService } from '@/entities/product/model/product.service';
-import { productKeys } from '@/entities/product/model/queryKeys';
-import { ProductsPage } from '@/pages_fsd/products/ui';
+import { productKeys, productService } from '@/entities/product';
+import { ProductsPage } from '@/pages_fsd';
 import { serializeJsonLd } from '@/shared/lib';
 import {
   HydrationBoundary,

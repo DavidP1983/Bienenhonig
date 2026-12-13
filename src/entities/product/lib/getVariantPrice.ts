@@ -1,5 +1,5 @@
-import { getDiscountDescription } from '.';
 import type { DiscountDescription, Variants } from '../model/types';
+import { getDiscountDescription } from './getDiscountDescription';
 
 type VariantPrice = {
   originalPrice: number;
@@ -13,7 +13,7 @@ export const getVariantPrice = (
   variant: Variants,
   quantity: number
 ): VariantPrice => {
-  const { discount, discountType, isActive } = getDiscountDescription(
+  const { discount, discountType, hasDiscount } = getDiscountDescription(
     variant,
     quantity
   );
@@ -21,7 +21,7 @@ export const getVariantPrice = (
   const originalPrice = variant.price;
   const originalPriceWithDiscount = originalPrice * (1 - discount / 100);
   const quantityPrice = originalPrice * quantity;
-  const appliedDiscount = isActive ? discount : 0;
+  const appliedDiscount = hasDiscount ? discount : 0;
   const totalPrice =
     Math.round(
       (quantityPrice * (1 - appliedDiscount / 100) + Number.EPSILON) * 100
@@ -35,7 +35,7 @@ export const getVariantPrice = (
     discountDesc: {
       discount,
       discountType,
-      isActive,
+      hasDiscount,
     },
   };
 };

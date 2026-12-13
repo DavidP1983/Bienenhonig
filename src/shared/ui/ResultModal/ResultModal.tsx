@@ -1,4 +1,4 @@
-import { Modal } from 'antd';
+import { Modal } from '@/shared/utils/antdComponents';
 import type { ComponentProps } from 'react';
 
 import styles from './ResultModal.module.scss';

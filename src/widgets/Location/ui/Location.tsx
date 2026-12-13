@@ -1,4 +1,4 @@
-import type { LocationType } from '@/entities/location/model/type';
+import type { LocationType } from '@/entities/location';
 import { useTranslations } from 'next-intl';
 import { getAccordionItems } from '../model/accordionItems';
 import { LocationGallery } from './LocationGallery';

@@ -1,7 +1,6 @@
 'use client';
 import { arrowup } from '@/shared/assets/icons';
 import Image from 'next/image';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { throttle } from 'throttle-debounce';
@@ -39,8 +38,7 @@ export const ScrollToTop = () => {
   }, [pathname]);
 
   return (
-    <Link
-      href="#body"
+    <button
       className={`${styles.arrow} ${scroll ? styles.show : ''}`}
       onClick={handleClick}>
       <Image
@@ -49,6 +47,6 @@ export const ScrollToTop = () => {
         width={50}
         height={50}
       />
-    </Link>
+    </button>
   );
 };

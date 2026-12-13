@@ -1,33 +1,15 @@
-import { Drawer } from 'antd';
-import type { ReactNode } from 'react';
-
-export type Styles = {
-  wrapper?: string;
-  mask?: string;
-  header?: string;
-  content?: string;
-  body?: string;
-};
-
-type ReusableDrawerProps = {
-  title?: ReactNode;
-  open: boolean;
-  onClose: () => void;
-  placement: 'right' | 'left';
-  styles?: Styles;
-  children: ReactNode;
-  width: number;
-};
+import { Drawer } from '@/shared/utils/antdComponents';
+import type { DrawerProps } from 'antd';
 
 export const ReusableDrawer = ({
   title,
   open,
   onClose,
   placement,
-  styles,
+  classNames,
   children,
   width,
-}: ReusableDrawerProps) => {
+}: DrawerProps) => {
   return (
     <Drawer
       closable
@@ -37,7 +19,7 @@ export const ReusableDrawer = ({
       placement={placement}
       open={open}
       onClose={onClose}
-      classNames={styles}>
+      classNames={classNames}>
       {children}
     </Drawer>
   );

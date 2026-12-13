@@ -1,9 +1,9 @@
-import { useRelatedProducts } from '@/entities/product/model/useRelatedProducts';
+import { useRelatedProducts } from '@/entities/product';
 import { Link } from '@/i18n/navigation';
 import { IoIosArrowForward } from '@/shared/assets/icons';
 import { getApiErrorCode } from '@/shared/errors/getApiErrorCode';
-import { ErrorState, SkeletonJSX } from '@/shared/ui';
-import { ProductImage } from '@/shared/ui/ProductImage/ProductImage';
+import { getProductUrl } from '@/shared/lib';
+import { ErrorState, ProductImage, SkeletonJSX } from '@/shared/ui';
 import { useTranslations } from 'next-intl';
 
 import styles from './RelatedProducts.module.scss';
@@ -22,40 +22,42 @@ export const RelatedProducts = ({ currentProductId }: Props) => {
     LIMIT
   );
 
-  let content;
+  const renderContent = () => {
+    if (isPending) {
+      return (
+        <SkeletonJSX
+          length={3}
+          title="60%"
+          rows={1}
+          width={['100%', '70%']}
+        />
+      );
+    }
 
-  if (isPending) {
-    content = (
-      <SkeletonJSX
-        length={3}
-        title="60%"
-        rows={1}
-        width={['100%', '70%']}
-      />
-    );
-  } else if (isError || !data) {
-    content = (
-      <ErrorState
-        errorCode={getApiErrorCode(error)}
-        onRetry={() => refetch()}
-        variant="compact"
-        showAction
-      />
-    );
-  } else {
-    content = (
+    if (isError || !data) {
+      return (
+        <ErrorState
+          errorCode={getApiErrorCode(error)}
+          onRetry={refetch}
+          variant="compact"
+          showAction
+        />
+      );
+    }
+
+    return (
       <ul className={styles.related__list}>
-        {data?.map((product) => (
+        {data.map((product) => (
           <li
             key={product._id}
             className={styles.related__item}>
             <Link
-              href={`/products/${product._id}`}
+              href={getProductUrl(product._id)}
               className={styles.related__link}>
               <div className={styles.related__image}>
                 <ProductImage
                   image={product.images?.[0]}
-                  alt={product.images?.[0].alt ?? ''}
+                  alt={product.images?.[0]?.alt ?? ''}
                   width={80}
                   height={80}
                   sizes="80px"
@@ -65,12 +67,14 @@ export const RelatedProducts = ({ currentProductId }: Props) => {
               <div className={styles.related__content}>
                 <h3 className={styles.related__name}>{product.title}</h3>
 
-                <p className={styles.related__price}>
-                  {t('relatedProductPrice')} €
-                  {Math.min(
-                    ...product.variants.map((variant) => variant.price)
-                  ).toFixed(2)}
-                </p>
+                {product.variants.length > 0 && (
+                  <p className={styles.related__price}>
+                    {t('relatedProductPrice')} €
+                    {Math.min(
+                      ...product.variants.map((variant) => variant.price)
+                    ).toFixed(2)}
+                  </p>
+                )}
               </div>
 
               <span
@@ -83,14 +87,14 @@ export const RelatedProducts = ({ currentProductId }: Props) => {
         ))}
       </ul>
     );
-  }
+  };
 
   return (
     <div className={styles.related}>
       <h2 className={`title ${styles.related__title}`}>
         {t('relatedProductTitle')}
       </h2>
-      {content}
+      {renderContent()}
     </div>
   );
 };

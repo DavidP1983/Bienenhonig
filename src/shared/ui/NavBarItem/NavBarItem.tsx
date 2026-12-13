@@ -1,19 +1,21 @@
 import { Link } from '@/i18n/navigation';
-import type { CloudinaryImage } from '@/shared/types/types';
 
 type NavigationProps = {
   title: string;
   path: string;
-  url: CloudinaryImage;
+  className?: string;
   isActive: boolean;
+  onClick?: () => void;
 };
 
 export const NavBarItem = ({ title, ...props }: NavigationProps) => {
-  const { path, isActive } = props;
+  const { path, isActive, onClick, className } = props;
   return (
     <Link
+      className={className}
       href={path}
-      aria-current={isActive ? 'page' : undefined}>
+      aria-current={isActive ? 'page' : undefined}
+      onClick={onClick}>
       {title}
     </Link>
   );

@@ -318,11 +318,15 @@
     "quantityDiscount": "{discount}% off for {minQuantity} items",
     "selectSizeAndQnt": " Select size and quantity",
     "quantity": "Quantity",
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity",
     "selectedVariants": "Selected variants",
+    "productsAddedToCart": "Product Added to cart",
     "addToCart": "Add to cart",
     "relatedProductTitle": "You might also like",
     "relatedProductPrice": "From",
-    "insufficientStock": "Not enough stock available for the selected quantity"
+    "insufficientStock": "Not enough stock available for the selected quantity",
+    "total": "Total"
   },
   "BackInStock": {
     "fields": {
@@ -338,7 +342,7 @@
     "success": "You have successfully subscribed!",
     "error": "Something went wrong. Please try again."
   },
-  "PurchaseItem": {
+  "OrderItem": {
     "quantityDiscount": "Discount {discount}% off for {minQuantity} items",
     "discount": "Discount {discount}%",
     "seller": "Sold by",

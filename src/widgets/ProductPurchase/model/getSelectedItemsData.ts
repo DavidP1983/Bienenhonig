@@ -1,5 +1,4 @@
-import { getVariantPrice } from '@/entities/product/lib';
-import type { Product } from '@/entities/product/model/types';
+import { getVariantPrice, type Product } from '@/entities/product';
 
 type Props = {
   size: string;

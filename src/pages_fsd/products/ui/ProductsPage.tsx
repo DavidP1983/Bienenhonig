@@ -1,4 +1,4 @@
-import { Products } from '@/widgets/Products/ui';
+import { Products } from '@/widgets/Products';
 import { useTranslations } from 'next-intl';
 
 import styles from './ProductsPage.module.scss';

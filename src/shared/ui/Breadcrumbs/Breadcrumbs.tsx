@@ -1,5 +1,5 @@
-import { HomeOutlined } from '@ant-design/icons';
-import { Breadcrumb } from 'antd';
+import { Breadcrumb } from '@/shared/utils/antdComponents';
+import HomeOutlined from '@ant-design/icons/HomeOutlined';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 

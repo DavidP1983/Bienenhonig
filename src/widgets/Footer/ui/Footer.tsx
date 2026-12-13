@@ -1,4 +1,4 @@
-import { BlogSubscription } from '@/features/blog-subscription/ui';
+import { BlogSubscription } from '@/features/blog-subscription';
 import { Link } from '@/i18n/navigation';
 import {
   FaFacebookF,

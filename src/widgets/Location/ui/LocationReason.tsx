@@ -1,5 +1,5 @@
 'use client';
-import type { LocationType } from '@/entities/location/model/type';
+import type { LocationType } from '@/entities/location';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 

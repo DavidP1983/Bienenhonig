@@ -1,6 +1,5 @@
-import { data } from '@/entities/location/model/data';
-import { LocationType } from '@/entities/location/model/type';
-import { LocationPage } from '@/pages_fsd/loaction/ui';
+import { data, type LocationType } from '@/entities/location';
+import { LocationPage } from '@/pages_fsd';
 import { serializeJsonLd } from '@/shared/lib';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
